@@ -259,7 +259,7 @@ Roughly in order. A task marked **Rinat** cannot start until Rinat has answered.
 | PUB-02b | **The film, third cut:** Rinat's notes on the second; the words of the song as Rinat wants them; Rinat's own voice in place of the made-up one, if wanted (a take of the film's song saved from the Voice page, fed to the stage instead) | **Rinat:** the notes; a take, if Rinat's voice is to be in it | Rinat would post it |
 | PUB-03 | **The tall and the square cut** (1080 × 1920 for Reels, Shorts and WhatsApp status; 1080 × 1080 for a Facebook post), 20 to 30 s: the stage takes a size, the phone-sized app is the main card, shots framed again | The film agreed (PUB-02b) | Both files render from `npm run film -- --shape tall` and `--shape square` |
 | PUB-04 | **Before the launch** (below → Before the app goes public): the About and privacy page, the licence, the contact | **Rinat:** which licence; the contact address; free, paid or donations (Open question 4); who is named as the maker | The page is in the app and says all three |
-| PUB-05 | **The move to torongini.com,** with the storage's new name in the same release (Open question 3; below → Before the app goes public) | **Rinat:** the go-ahead, the songs exported first, and the domain's DNS set as the task will list | The app answers at torongini.com and the old address forwards |
+| PUB-05 | **The move to torongini.com,** with the storage's new name in the same release (done 2026-12-25; below → The move, step by step) | None left | Done: the app answers at torongini.com, the old address forwards, and Rinat's data is restored there |
 | PUB-06 | **What a pasted link shows, and being found:** title and description, Open Graph tags, a 1200 × 630 picture drawn by a dev page as the icon is, `robots.txt` and a sitemap, the About page's words in English and Bengali so that a search for স্বরলিপি or swaralipi can find them | PUB-05 done; the Bengali wording read by Rinat | The link pasted into WhatsApp and Facebook shows the name, a line and the picture |
 | PUB-07 | **The launch kit, in `docs/launch/`:** pictures of the app by day and night, on a phone and a laptop, taken by a script (the film's stage can frame them); the app described in one line, fifty words and a hundred and fifty; a press note in English, and in Bengali for Rinat to correct; the README brought into line | None to start; Rinat reads the Bengali | Rinat can answer "what is it?" by pasting, at any length |
 | PUB-08 | **A page for teachers:** how a class starts (the link), how a song reaches students (a file), how a routine is set, what stays private | Rinat's own way of teaching or being taught, in a few lines | A teacher could act on it without asking Rinat anything |
@@ -372,8 +372,8 @@ browser keeps under the old address can no longer be opened in the app.
    GitHub has the certificate (up to a day). The microphone
    works only over https, so restore and test after this.
 6. **Restore** at https://torongini.com, in Rinat's own Chrome: Music library → Import from file
-   → the backup → Restore with its settings. (*Rehearsed there with the real file: all of it came
-   back.*)
+   → the backup → Restore with its settings. (*Done 2026-12-25 by Rinat, after a
+   rehearsal with the real file.*)
 7. The address in README, CONTEXT, DATA.md and `vite.config.ts`'s comment (*done 2026-12-25*).
 
 ## After the app is public (Rinat, 2026-10-11)

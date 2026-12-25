@@ -87,17 +87,16 @@ wins, except a later explicit decision by Rinat, which always wins.
   now" (FIX-03, 2026-11-16), the rest: takes leave and come back as one file; a restore says
   only what was kept; a song being typed is saved when the tab closes; local dates; two tabs'
   settings; a database closed for a newer tab; the typefaces served by the app, nothing fetched
-  from Google; a test that loads the built app in Chrome; the tagline's gold by day. Left: the
-  storage's rename, with the move to torongini.com (ROADMAP.md → Before the app goes public),
-  and the review's friction list (the Work log's FIX-01 entry).
+  from Google; a test that loads the built app in Chrome; the tagline's gold by day. The
+  storage's rename came with the move to torongini.com (2026-12-25). Left:
+  the review's friction list (the Work log's FIX-01 entry).
 - **The octave (Claude, 2026-10-28):** Rinat sings Sa on C♯3 (138 Hz, the second octave of a
   61-key keyboard); the songs and exercises are at Sa C♯4, and the default 3-reed guide is heard
   at C♯3 (its bass reed: the app's detector reads it at 138.5 Hz), so Rinat matches the guide.
   "Octave must match" judged against C♯4; from round forty-two the bass reed's octave counts too.
-- **Next single action:** Rinat's backup imported at https://torongini.com in Rinat's own Chrome
-  (Music library → Import from file → Restore with its settings), the last step of the move
-  (PUB-05). Then Rinat's notes on the film's second cut (PUB-02b), and the licence and contact
-  (PUB-04).
+- **Next single action:** Rinat's pick of what comes next in Phase 3, the move to torongini.com
+  (PUB-05) being done: what a pasted link shows (PUB-06, no longer blocked), notes on the film's
+  second cut (PUB-02b), or the licence and contact (PUB-04).
 - **Last known-good commit:** `cc51900` (CI run `51707268787` green, deployed at torongini.com: the storage named `torongini`, the film's second cut and the folder's new name, on top of the review's fixes, FIX-01 to FIX-03, and the test that loads the built app in a browser).
 - **Run it:** https://torongini.com (opens on a phone too), on GitHub Pages, published by every
   push to `main` whose tests pass. `www.torongini.com` and `rinatmalik.github.io/Torongini/`
@@ -404,7 +403,7 @@ built kept a row here in Review; those 75 rows, with their evidence, are in `doc
 
 | ID | Owner | Status | Scope | Evidence | Notes |
 |---|---|---|---|---|---|
-| PUB-05 | Claude | Waits for Rinat | The move to torongini.com on GitHub Pages | Work log 2026-12-25 | Live; only the restore in Rinat's own Chrome is left |
+| | | | Nothing in progress | | |
 
 *IDs: `PH2-nn` a round of Rinat's design comments (next PH2-63), `FIX-nn` faults found in a
 review (next FIX-04), `DOC-nn` the documents (next DOC-02), `PUB-nn` going public (PUB-01 to
@@ -453,7 +452,8 @@ Template:
   to another address. http, `www` and the old address all end at https://torongini.com.
 - **Decisions made:** two rows (GitHub Pages stays the host; the address and storage names).
 - **Risks:** the microphone was not tried at the new address (Chrome will ask to allow it again).
-- **Next handoff:** the restore in Rinat's Chrome (Next single action).
+- **After:** Rinat restored the backup in Chrome: "all seems to be there, checked briefly". Next:
+  Rinat's pick (Next single action).
 
 ### 2026-12-07 GMT — Claude (Opus 5.5) — the repository's new name; the folder move checked
 
