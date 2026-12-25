@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>Torongini: the picture a shared link shows</title>
+<!--
+  Dev only: the picture WhatsApp, Facebook and the like show for a pasted link (PUB-06), 1200 × 630:
+  the logo and the tagline on the diary's sheet, over the harmonium's rosewood with the Play button.
+  The logo's name stays inside the middle 630 px, as some places crop the picture to a square.
+  public/share.jpg is a picture of this page. After a change, take it again with the dev server
+  running (`npm run dev`):   node dev/share.mjs
+  and give the file a new name (index.html's tags too): places that have shown a link keep its old
+  picture for a long time. Not part of the app build.
+-->
+<style>
+  html,body{margin:0;padding:0;background:#fff}
+  #card{position:relative;width:1200px;height:630px;overflow:hidden;background:var(--sheet)}
+  /* The diary's sheet: ruled, with its red margin. */
+  #sheet{position:absolute;inset:0 0 190px 0;display:flex;flex-direction:column;align-items:center;
+    background:linear-gradient(90deg,transparent 84px,var(--margin) 84px 87px,transparent 87px),
+      repeating-linear-gradient(180deg,transparent 0 53px,var(--rule) 53px 55px),var(--sheet)}
+  #logo{line-height:0;width:960px;margin-top:62px;--paper:var(--sheet)}
+  #logo .logosvg{width:960px;height:auto}
+  /* The tagline stands on a ruled line, as handwriting would. */
+  #tag{position:absolute;top:337px;font-family:var(--f-note);font-size:48px;line-height:62px;color:var(--brass-text)}
+  /* The harmonium. */
+  #wood{position:absolute;inset:440px 0 0 0;display:flex;align-items:center;justify-content:center;gap:34px;color:var(--on-wood);
+    background-image:repeating-linear-gradient(97deg,var(--grain) 0 3px,transparent 3px 17px),linear-gradient(180deg,var(--wood-2),var(--wood));
+    border-top:6px solid var(--brass)}
+  #play{flex:none;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;color:var(--brass-ink);
+    background:radial-gradient(circle at 35% 28%,var(--brass-hi),var(--brass) 72%);box-shadow:0 5px 0 rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.25)}
+  #play svg{width:56px;height:56px;margin-left:7px}
+  #words{font-family:var(--f-ui);font-weight:600;font-size:46px;line-height:1.22}
+  #words span{display:block;font-weight:400;font-size:35px;color:var(--on-wood-2)}
+</style>
+</head>
+<body>
+<div id="card">
+  <div id="sheet">
+    <div id="logo"></div>
+    <div id="tag" lang="bn">প্রতিদিনের রেওয়াজের সাথী</div>
+  </div>
+  <div id="wood">
+    <div id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14.5-8.5z" fill="currentColor"/></svg></div>
+    <div id="words">Sing from your own swaralipi<span>with harmonium, tabla and tanpura</span></div>
+  </div>
+</div>
+<script type="module">
+  import '../src/app/fonts.css';
+  import '../src/app/styles.css';
+  import { logoSvg } from '../src/app/logo.ts';
+  document.getElementById('logo').innerHTML = logoSvg();
+  // The ripple is made for the header's size: four times bigger, the creases in its noise tear the
+  // letters, so here it is a smooth one.
+  document.querySelector('#logo feTurbulence').setAttribute('type', 'fractalNoise');
+  document.querySelector('#logo feTurbulence').setAttribute('baseFrequency', '0.012 0.07');
+  document.querySelector('#logo feDisplacementMap').setAttribute('scale', '4');
+  await Promise.all(['italic 400 42px "Tiro Bangla"', '400 47px "Tiro Bangla"'].map((f) => document.fonts.load(f, 'তরঙ্গিণী প্রতিদিনের'))
+    .concat(['400 35px "Hind Siliguri"', '600 46px "Hind Siliguri"'].map((f) => document.fonts.load(f, 'Sing'))));
+  document.documentElement.dataset.ready = 'yes';
+</script>
+</body>
+</html>
