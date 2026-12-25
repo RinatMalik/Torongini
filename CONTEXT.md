@@ -97,7 +97,7 @@ wins, except a later explicit decision by Rinat, which always wins.
 - **Next single action:** Rinat's answers for the About page, licence and contact (PUB-04), or
   what the new film should be (PUB-02b: the second cut will not be used). Done: the move to
   torongini.com (PUB-05), what a pasted link shows (PUB-06), counting visits (PUB-12).
-- **Last known-good commit:** `85c3748` (CI run `51716121115`, deployed at torongini.com: visits counted, on top of what a pasted link shows and the move to torongini.com).
+- **Last known-good commit:** `a4a0af8` (CI run `51717812208`, deployed at torongini.com: visits and the main features counted, on top of what a pasted link shows and the move to torongini.com).
 - **Run it:** https://torongini.com (opens on a phone too), on GitHub Pages, published by every
   push to `main` whose tests pass. `www.torongini.com` and `rinatmalik.github.io/Torongini/`
   forward to it; the oldest address, `/Gaaner-Sathi/`, answers 404 (never shared). Locally:
@@ -455,6 +455,8 @@ Template:
   real clicks, a song written and played: 13 features sent, once each, three a second at most,
   nothing of the song's title or words in them.
 - **Decisions made:** one row. **Risks:** the numbers miss visitors whose blocker stops GoatCounter.
+- **CI:** run `51717791993` failed at `test:app`, as GitHub's machine did not start its browser in
+  30 s ("The browser did not start"); the next run, the same code, passed. Not the app: run it again.
 - **Next handoff:** as below.
 
 ### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-12 counting visits
