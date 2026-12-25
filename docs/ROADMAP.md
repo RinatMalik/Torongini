@@ -359,17 +359,16 @@ browser keeps under the old address can no longer be opened in the app.
 1. **Back up at the old address,** in every browser and device with songs in it: Music library →
    Back up or export → Everything, then → All my takes. Check both files (songs, routines,
    sessions, takes counted) before going on. They stay out of git: the repository is public.
-2. **The storage's new name** (`docs/DECISIONS.md`, 2026-11-13), pushed and green.
-3. **GitHub:** the domain verified for the account (Settings → Pages → Add a domain; it gives a
-   TXT record, `_github-pages-challenge-RinatMalik`, which stays in the DNS), then
-   the repository's Settings → Pages → Custom domain `torongini.com`. The site is published by a
+2. **The storage's new name** (`docs/DECISIONS.md`, 2026-11-13), pushed and green. *Built and
+   committed on Rinat's PC 2026-12-25; to be pushed only after step 1.*
+3. **GitHub:** the domain verified for the account (*done 2026-12-25;* its TXT record,
+   `_github-pages-challenge-RinatMalik`, stays in the DNS), then the repository's Settings → Pages → Custom domain `torongini.com`. The site is published by a
    workflow, so no `CNAME` file is needed.
-4. **Porkbun:** take away the parking records (on 2026-12-25 the root pointed at Porkbun's
-   parking page and `www` was a CNAME to `uixie.porkbun.com`), then add, for the root, A records
-   185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153, and AAAA records
-   2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153 and 2606:50c0:8003::153; for
-   `www`, a CNAME to `rinatmalik.github.io`. **Keep** the MX and SPF records (Porkbun's email
-   forwarding). The nameservers stay Porkbun's.
+4. **Porkbun** (*done 2026-12-25, before step 3 was finished: safe, as a verified domain cannot
+   be claimed by another account*): the root an ALIAS and `www` a CNAME, both to
+   `rinatmalik.github.io`; until then the root and a wildcard `*` pointed at Porkbun's parking
+   page, `uixie.porkbun.com`. The MX and SPF records (Porkbun's email forwarding) stay, and
+   the nameservers stay Porkbun's.
 5. **HTTPS:** tick Enforce HTTPS once GitHub has the certificate (up to a day). The microphone
    works only over https, so restore and test after this.
 6. **Restore** at https://torongini.com: Import → the backup → Restore with its settings, then

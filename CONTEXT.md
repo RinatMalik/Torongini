@@ -95,14 +95,16 @@ wins, except a later explicit decision by Rinat, which always wins.
   at C♯3 (its bass reed: the app's detector reads it at 138.5 Hz), so Rinat matches the guide.
   "Octave must match" judged against C♯4; from round forty-two the bass reed's octave counts too.
 - **Next single action:** the move to torongini.com (PUB-05), which Rinat asked for on 2026-12-25:
-  Rinat's backup from Chrome first, then the steps in ROADMAP.md → The move, step by step. It
-  waits for Rinat: Chrome connected (or the two files saved), and GitHub and Porkbun signed in.
+  Rinat's backup from Chrome (step 1 of ROADMAP.md → The move, step by step; the DNS is done).
+  It waits for Rinat: Claude in Chrome connected, or the two files saved. **Until the backup is
+  checked, do not push the storage rename** (committed on Rinat's PC only) and do not set the
+  custom domain: either would hide the songs Rinat has at the old address.
   After it: Rinat's notes on the film's second cut (PUB-02b); the licence and contact (PUB-04).
 - **Last known-good commit:** `b47020a` (CI run `47752738063` green, deployed: the film's second cut and the folder's new name, on top of the review's fixes, FIX-01 to FIX-03, and the test that loads the built app in a browser).
 - **Run it:** https://rinatmalik.github.io/Torongini/ (opens on a phone too; `/new/`
   forwards there). The old address, `/Gaaner-Sathi/`, answers 404 since Rinat renamed the
   repository (Open question 3). Locally: `npm install`, `npm run dev`, `npm test` (Conventions → Commands).
-- **Blockers:** PUB-05 waits for Rinat (above). **Uncommitted work:** none.
+- **Blockers:** PUB-05 waits for Rinat (above). **Unpushed work:** the storage rename, on purpose (above).
 
 ## Product direction
 
@@ -403,7 +405,7 @@ built kept a row here in Review; those 75 rows, with their evidence, are in `doc
 
 | ID | Owner | Status | Scope | Evidence | Notes |
 |---|---|---|---|---|---|
-| PUB-05 | Claude | Waits for Rinat | The move to torongini.com on GitHub Pages | Work log 2026-12-25 | Nothing outside the repository changed yet |
+| PUB-05 | Claude | Waits for Rinat | The move to torongini.com on GitHub Pages | Work log 2026-12-25 | DNS and verification done; the rename is committed locally, not pushed |
 
 *IDs: `PH2-nn` a round of Rinat's design comments (next PH2-63), `FIX-nn` faults found in a
 review (next FIX-04), `DOC-nn` the documents (next DOC-02), `PUB-nn` going public (PUB-01 to
@@ -441,21 +443,21 @@ Template:
     - **Risks or disagreements:** what is unchecked or uncertain.
     - **Next handoff:** the next step, and who takes it.
 
-### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-05 the move to torongini.com: the host chosen, the steps written
+### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-05 the move to torongini.com, up to the backup
 
 - **Goal:** Rinat: "publish this into a proper domain and hosting", with "a convenient ci/cd
   pipeline"; back up the practice data from Chrome, set the domain up, restore it all there.
-  Only a few friends and family will test it for now.
-- **Found:** the app is live and CI green. torongini.com is at Porkbun's nameservers, on the
-  parking page, with email forwarding (MX, SPF). The Hostinger connector works, but is not
-  needed. Claude in Chrome is switched off, and the browser pane is signed in to neither
-  GitHub nor Porkbun.
-- **Changed:** docs only: ROADMAP (The move, step by step), DECISIONS (one row), this file.
-- **Tests / verification:** none run (no code changed). The DNS read with `Resolve-DnsName`;
-  GitHub's addresses and order taken from its documentation the same day.
+  It is all in this one Chrome (Rinat). Only a few friends and family will test for now.
+- **Changed:** GitHub: torongini.com verified for the account. Porkbun: the verification TXT
+  added; the two parking records now point the root (ALIAS) and `www` (CNAME) at
+  `rinatmalik.github.io`; email forwarding untouched. Committed, **not pushed**: the storage
+  rename to `torongini`, with tests that old backups and takes still import. Docs.
+- **Tests / verification:** the name server answers GitHub's four A and four AAAA addresses.
+  With the rename: `npm run typecheck` clean; `npm test` 645 passed (58 files); build and
+  `npm run test:app` no error; `npm run test:reference` 31/11/10/12/5 passed, 12 valid.
 - **Decisions made:** one row (GitHub Pages stays the host).
-- **Risks:** a phone or another browser with songs in it needs its own backup before step 3.
-- **Next handoff:** Rinat's part (Next single action), then Claude from step 1.
+- **Risks:** torongini.com shows GitHub's 404 until the custom domain is set (step 3).
+- **Next handoff:** the backup (Next single action), then steps 1 to 7 as marked in ROADMAP.md.
 
 ### 2026-12-07 GMT — Claude (Opus 5.5) — the repository's new name; the folder move checked
 
