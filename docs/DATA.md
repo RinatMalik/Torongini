@@ -334,12 +334,17 @@ reads under both names for good (docs/DECISIONS.md, 2026-11-13 and 2026-12-25).
 
 ## Counting visits
 
-Since 2026-12-25 (src/app/visits.ts) the app sends one message to GoatCounter
+Since 2026-12-25 (src/app/visits.ts) the app sends a message to GoatCounter
 (`torongini.goatcounter.com/count`) as it opens at torongini.com, once the page is looked at:
 the page (`/`), the app's name, the screen's width, the page that led here, and a random
-number against caching. GoatCounter reads the browser, the system and the country from the
-request; it says it keeps no IP address, and it sets no cookie. No song, practice, recording or
-setting is in it. The app sends the message itself and does not load GoatCounter's script, which
+number against caching. Then, the first time in a visit that a main feature is used, one more with
+that feature's name and the screen's width: the list is src/app/uses.ts (playing, an exercise or
+a song of the singer's own; the pitch check, recording, loop, full screen; the views opened; writing
+notation; rewaz, range and held note; reports, printing, backup and import; and which taal, rhythm,
+drone and script are picked). They go one at a time, 0.4 s apart, as GoatCounter takes four a second
+from one visitor. Buttons on a report's own page are not counted. GoatCounter reads the browser, the system and the country from the
+request; it says it keeps no IP address, and it sets no cookie. No song's name or words, score or
+recording is in any of them. The app sends them itself and does not load GoatCounter's script, which
 could read everything the page keeps. Nothing is sent from a dev server, a test, a page inside
 another page, or a browser told not to: https://torongini.com/#toggle-goatcounter, opened in a
 new tab, turns counting off in that browser, and on again. The numbers are at

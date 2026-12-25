@@ -97,7 +97,7 @@ wins, except a later explicit decision by Rinat, which always wins.
 - **Next single action:** Rinat's answers for the About page, licence and contact (PUB-04), or
   what the new film should be (PUB-02b: the second cut will not be used). Done: the move to
   torongini.com (PUB-05), what a pasted link shows (PUB-06), counting visits (PUB-12).
-- **Last known-good commit:** `a59a4c5` with its notes `14aaaaf` (CI run `51710517042`, deployed at torongini.com: what a pasted link shows, on top of the move to torongini.com and the storage named `torongini`).
+- **Last known-good commit:** `85c3748` (CI run `51716121115`, deployed at torongini.com: visits counted, on top of what a pasted link shows and the move to torongini.com).
 - **Run it:** https://torongini.com (opens on a phone too), on GitHub Pages, published by every
   push to `main` whose tests pass. `www.torongini.com` and `rinatmalik.github.io/Torongini/`
   forward to it; the oldest address, `/Gaaner-Sathi/`, answers 404 (never shared). Locally:
@@ -251,8 +251,8 @@ oracle the comparison tests check against.
   is static files.
 - **Local first, not local only** (loosened by Rinat, 2026-12-25). No account needed. Songs,
   practice, recordings and the microphone's sound stay on the device unless the user exports
-  them; sending any of them is a decision of its own. Visits are counted (docs/DATA.md →
-  Counting visits); anything more that is counted or sent is a recorded decision first.
+  them; sending any of them is a decision of its own. Visits, and which main features are used,
+  are counted (docs/DATA.md → Counting visits); anything more that is counted or sent is a recorded decision first.
 - **Never lose a song.** Saves are debounced but flushed when the page is hidden or another
   song opens; imports always get new ids and never overwrite; deleting needs a confirmation;
   built-in exercises are read-only (copy one to edit it). The app reads the prototype's saved
@@ -323,7 +323,7 @@ decision.
 ### Commands
 
 - `npm install` once.
-- `npm test`: every Vitest suite (656 tests in 60 files, about 10 s). Read the "Test Files" line: a
+- `npm test`: every Vitest suite (665 tests in 61 files, about 10 s). Read the "Test Files" line: a
   file that fails to load is not counted as a failed test.
 - `npm run test:app` after `npm run build`: the built app loaded in headless Chrome or Edge
   (`tests/app/load.mjs`, about 8 s): no error, no request to another address, the typefaces,
@@ -422,8 +422,8 @@ The notes on each, as they stood on 2026-11-15, are in git: `git show a084ae8:do
 4. Free, paid or donations?
 5. Two taal forms: Khemta and Dhamar as built.
 6. The microphone setup: the Scarlett's gain, the microphone's model and its distance.
-7. *Answered 2026-12-25:* visits are counted, with GoatCounter (docs/DECISIONS.md). Still open:
-   whether to count what is used too, such as Play. Default: visits only.
+7. *Answered 2026-12-25:* visits and the main features are counted, with GoatCounter
+   (docs/DECISIONS.md).
 
 ## Work log
 
@@ -441,6 +441,21 @@ Template:
     - **Decisions made:** rows added to `docs/DECISIONS.md`.
     - **Risks or disagreements:** what is unchecked or uncertain.
     - **Next handoff:** the next step, and who takes it.
+
+### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-12 counting the main features
+
+- **Goal:** Rinat: "Add all the features and all the items", then "wait that a lot actually. just do
+  the ones that makes sense".
+- **Changed:** `feat(uses)`: `src/app/uses.ts`, a list of 25 kinds of use; `visits.ts` sends each once
+  a visit, 0.4 s apart (GoatCounter takes four a second). Hooks for playing (`app.ts`) and full
+  screen (`full.ts`), as each has more than one way in.
+- **Tests / verification:** `npm run typecheck` clean; `npm test` 665 passed (61 files; new:
+  `tests/unit/uses.test.ts`); build and `npm run test:app` no error; `run-all.sh`
+  31/11/10/12/5, 12 valid. The built page opened as torongini.com in headless Edge and used with
+  real clicks, a song written and played: 13 features sent, once each, three a second at most,
+  nothing of the song's title or words in them.
+- **Decisions made:** one row. **Risks:** the numbers miss visitors whose blocker stops GoatCounter.
+- **Next handoff:** as below.
 
 ### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-12 counting visits
 
