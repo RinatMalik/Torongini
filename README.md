@@ -15,7 +15,7 @@ on your device.
 
 ## Try it
 
-https://rinatmalik.github.io/Torongini/ keeps your songs in your browser, with no
+https://torongini.com keeps your songs in your browser, with no
 account. To move them to another device, use **Back up or export** and **Import from file**, in
 the Music library.
 

@@ -25,7 +25,7 @@ Before the native app the web app goes public (Rinat, 2026-11-16).
 The prototype's core, rhythm tables, tanpura, audio engine and interface ported to
 TypeScript, proven against the prototype by its own test suites (one-for-one) and by
 comparison tests (call for call); one layout change Rinat kept (the Sound settings fold away
-behind a bar that says what is on). Live at https://rinatmalik.github.io/Torongini/ (`/Gaaner-Sathi/` until 2026-12-07),
+behind a bar that says what is on). Live at https://torongini.com (rinatmalik.github.io/Torongini/ until 2026-12-25),
 deployed from `main` on every push. `reference/` stays, unpublished: the comparison tests
 use the prototype's own code as their oracle. The parity checklist is in git history
 (`docs/PARITY.md`, removed 2026-10-11).
@@ -236,7 +236,7 @@ app does not do.
   one rhythm at a time and no bass. The voice the app scores is made up by the stage (a tone
   with a singer's slides and vibrato, sung as written) and is not in the soundtrack; it scores
   90 to 100. The Progress view on the wall shows a made-up three weeks of practice. The last
-  card says torongini.com, where the app is not yet: the film goes out after PUB-05.
+  card says torongini.com, where the app has been since 2026-12-25 (PUB-05).
 - **The brief, for whoever changes it** (this is the prompt: give a session this section and
   what Rinat wants changed). Film only the real app, never a drawing of it. **Fast and punchy**
   (Rinat): one idea to a shot, a shot one to four matras; cut on the beat; moves snap fast and
@@ -356,24 +356,25 @@ called. Import already reads backups and files of takes under both names.
 The order matters: once GitHub knows the domain, the old address forwards to it, and what a
 browser keeps under the old address can no longer be opened in the app.
 
-1. **Back up at the old address,** in every browser and device with songs in it: Music library →
+1. **Back up at the old address** (*done 2026-12-25; Rinat had deleted the takes*), in every browser and device with songs in it: Music library →
    Back up or export → Everything, then → All my takes. Check both files (songs, routines,
    sessions, takes counted) before going on. They stay out of git: the repository is public.
-2. **The storage's new name** (`docs/DECISIONS.md`, 2026-11-13), pushed and green. *Built and
-   committed on Rinat's PC 2026-12-25; to be pushed only after step 1.*
+2. **The storage's new name** (`docs/DECISIONS.md`, 2026-11-13), pushed and green. *Done 2026-12-25.*
 3. **GitHub:** the domain verified for the account (*done 2026-12-25;* its TXT record,
-   `_github-pages-challenge-RinatMalik`, stays in the DNS), then the repository's Settings → Pages → Custom domain `torongini.com`. The site is published by a
+   `_github-pages-challenge-RinatMalik`, stays in the DNS), then the repository's Settings → Pages → Custom domain `torongini.com` (*done 2026-12-25*). The site is published by a
    workflow, so no `CNAME` file is needed.
 4. **Porkbun** (*done 2026-12-25, before step 3 was finished: safe, as a verified domain cannot
    be claimed by another account*): the root an ALIAS and `www` a CNAME, both to
    `rinatmalik.github.io`; until then the root and a wildcard `*` pointed at Porkbun's parking
    page, `uixie.porkbun.com`. The MX and SPF records (Porkbun's email forwarding) stay, and
    the nameservers stay Porkbun's.
-5. **HTTPS:** tick Enforce HTTPS once GitHub has the certificate (up to a day). The microphone
+5. **HTTPS** (*done 2026-12-25; the certificate came within minutes*): tick Enforce HTTPS once
+   GitHub has the certificate (up to a day). The microphone
    works only over https, so restore and test after this.
-6. **Restore** at https://torongini.com: Import → the backup → Restore with its settings, then
-   Import → the file of takes. Count again.
-7. The address in README, CONTEXT, DATA.md and `vite.config.ts`'s comment.
+6. **Restore** at https://torongini.com, in Rinat's own Chrome: Music library → Import from file
+   → the backup → Restore with its settings. (*Rehearsed there with the real file: all of it came
+   back.*)
+7. The address in README, CONTEXT, DATA.md and `vite.config.ts`'s comment (*done 2026-12-25*).
 
 ## After the app is public (Rinat, 2026-10-11)
 

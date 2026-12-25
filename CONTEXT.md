@@ -94,17 +94,16 @@ wins, except a later explicit decision by Rinat, which always wins.
   61-key keyboard); the songs and exercises are at Sa C♯4, and the default 3-reed guide is heard
   at C♯3 (its bass reed: the app's detector reads it at 138.5 Hz), so Rinat matches the guide.
   "Octave must match" judged against C♯4; from round forty-two the bass reed's octave counts too.
-- **Next single action:** the move to torongini.com (PUB-05), which Rinat asked for on 2026-12-25:
-  Rinat's backup from Chrome (step 1 of ROADMAP.md → The move, step by step; the DNS is done).
-  It waits for Rinat: Claude in Chrome connected, or the two files saved. **Until the backup is
-  checked, do not push the storage rename** (committed on Rinat's PC only) and do not set the
-  custom domain: either would hide the songs Rinat has at the old address.
-  After it: Rinat's notes on the film's second cut (PUB-02b); the licence and contact (PUB-04).
-- **Last known-good commit:** `b47020a` (CI run `47752738063` green, deployed: the film's second cut and the folder's new name, on top of the review's fixes, FIX-01 to FIX-03, and the test that loads the built app in a browser).
-- **Run it:** https://rinatmalik.github.io/Torongini/ (opens on a phone too; `/new/`
-  forwards there). The old address, `/Gaaner-Sathi/`, answers 404 since Rinat renamed the
-  repository (Open question 3). Locally: `npm install`, `npm run dev`, `npm test` (Conventions → Commands).
-- **Blockers:** PUB-05 waits for Rinat (above). **Unpushed work:** the storage rename, on purpose (above).
+- **Next single action:** Rinat's backup imported at https://torongini.com in Rinat's own Chrome
+  (Music library → Import from file → Restore with its settings), the last step of the move
+  (PUB-05). Then Rinat's notes on the film's second cut (PUB-02b), and the licence and contact
+  (PUB-04).
+- **Last known-good commit:** `cc51900` (CI run `51707268787` green, deployed at torongini.com: the storage named `torongini`, the film's second cut and the folder's new name, on top of the review's fixes, FIX-01 to FIX-03, and the test that loads the built app in a browser).
+- **Run it:** https://torongini.com (opens on a phone too), on GitHub Pages, published by every
+  push to `main` whose tests pass. `www.torongini.com` and `rinatmalik.github.io/Torongini/`
+  forward to it; the oldest address, `/Gaaner-Sathi/`, answers 404 (never shared). Locally:
+  `npm install`, `npm run dev`, `npm test` (Conventions → Commands).
+- **Blockers:** none. **Uncommitted work:** none.
 
 ## Product direction
 
@@ -170,7 +169,7 @@ track, tell the voice what to match.
 - **Local-first.** No accounts, cloud services, telemetry or running costs without a clear
   benefit Rinat has agreed to.
 - **One click away.** The live app is always the current `main`
-  (https://rinatmalik.github.io/Torongini/).
+  (https://torongini.com).
 
 ### Working with Rinat
 
@@ -405,7 +404,7 @@ built kept a row here in Review; those 75 rows, with their evidence, are in `doc
 
 | ID | Owner | Status | Scope | Evidence | Notes |
 |---|---|---|---|---|---|
-| PUB-05 | Claude | Waits for Rinat | The move to torongini.com on GitHub Pages | Work log 2026-12-25 | DNS and verification done; the rename is committed locally, not pushed |
+| PUB-05 | Claude | Waits for Rinat | The move to torongini.com on GitHub Pages | Work log 2026-12-25 | Live; only the restore in Rinat's own Chrome is left |
 
 *IDs: `PH2-nn` a round of Rinat's design comments (next PH2-63), `FIX-nn` faults found in a
 review (next FIX-04), `DOC-nn` the documents (next DOC-02), `PUB-nn` going public (PUB-01 to
@@ -418,10 +417,7 @@ The notes on each, as they stood on 2026-11-15, are in git: `git show a084ae8:do
 
 1. Lower octave when the editor writes notation: `.` before the note, or হসন্ত after it?
 2. Conjuncts from phonetic keyboards such as Avro: is `ম্প` lower Ma + Pa, or plain Ma + Pa?
-3. The permanent web address: the move to torongini.com (bought 2026-11-13). Rinat gave the
-   go-ahead on 2026-12-25 (PUB-05, in Active work). The folder (2026-12-06) and the
-   repository (by 2026-12-07) are renamed; the old address, `rinatmalik.github.io/Gaaner-Sathi/`, answers 404 (GitHub does not forward
-   a renamed repository's site) and stays so: it was never shared (Rinat, 2026-12-07).
+3. *Answered 2026-12-25:* the permanent web address is https://torongini.com (docs/DECISIONS.md).
 4. Free, paid or donations?
 5. Two taal forms: Khemta and Dhamar as built.
 6. The microphone setup: the Scarlett's gain, the microphone's model and its distance.
@@ -443,21 +439,21 @@ Template:
     - **Risks or disagreements:** what is unchecked or uncertain.
     - **Next handoff:** the next step, and who takes it.
 
-### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-05 the move to torongini.com, up to the backup
+### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-05 the app at torongini.com
 
 - **Goal:** Rinat: "publish this into a proper domain and hosting", with "a convenient ci/cd
-  pipeline"; back up the practice data from Chrome, set the domain up, restore it all there.
-  It is all in this one Chrome (Rinat). Only a few friends and family will test for now.
-- **Changed:** GitHub: torongini.com verified for the account. Porkbun: the verification TXT
-  added; the two parking records now point the root (ALIAS) and `www` (CNAME) at
-  `rinatmalik.github.io`; email forwarding untouched. Committed, **not pushed**: the storage
-  rename to `torongini`, with tests that old backups and takes still import. Docs.
-- **Tests / verification:** the name server answers GitHub's four A and four AAAA addresses.
-  With the rename: `npm run typecheck` clean; `npm test` 645 passed (58 files); build and
-  `npm run test:app` no error; `npm run test:reference` 31/11/10/12/5 passed, 12 valid.
-- **Decisions made:** one row (GitHub Pages stays the host).
-- **Risks:** torongini.com shows GitHub's 404 until the custom domain is set (step 3).
-- **Next handoff:** the backup (Next single action), then steps 1 to 7 as marked in ROADMAP.md.
+  pipeline"; the data in Rinat's Chrome backed up, and restored at the new address.
+- **Changed:** `feat(storage)`: keys, databases and file ids named `torongini`, old files still
+  read. GitHub: torongini.com verified, set as the site's domain, HTTPS enforced. Porkbun: root
+  (ALIAS) and `www` (CNAME) to `rinatmalik.github.io`; email forwarding untouched. Docs.
+- **Tests / verification:** `npm run typecheck` clean; `npm test` 645 passed (58 files); build,
+  `npm run test:app` no error; `run-all.sh` 31/11/10/12/5, 12 valid. Rinat's backup (28 songs,
+  3 routines, 435 log entries, 434 sessions) restored at https://torongini.com in a throwaway
+  headless profile: every song's text identical, all counts and settings the same, no request
+  to another address. http, `www` and the old address all end at https://torongini.com.
+- **Decisions made:** two rows (GitHub Pages stays the host; the address and storage names).
+- **Risks:** the microphone was not tried at the new address (Chrome will ask to allow it again).
+- **Next handoff:** the restore in Rinat's Chrome (Next single action).
 
 ### 2026-12-07 GMT — Claude (Opus 5.5) — the repository's new name; the folder move checked
 

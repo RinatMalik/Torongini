@@ -7,7 +7,7 @@ own browser until they export it.
 ## Where things live, and what travels
 
 The browser keeps each website's data under the site's address
-(`rinatmalik.github.io`), separately for each browser on each device: Chrome and Edge on the
+(`torongini.com`), separately for each browser on each device: Chrome and Edge on the
 same computer do not share, and a private window forgets everything when it closes.
 Clearing a browser's site data ("cookies and site data") deletes it all.
 

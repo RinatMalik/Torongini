@@ -18,7 +18,7 @@ function logo(): Plugin {
 }
 
 // Relative asset paths, so the built app works from any folder of the site
-// (GitHub Pages serves it from /Torongini/).
+// (GitHub Pages serves it at the root of torongini.com).
 export default defineConfig({
   base: './',
   plugins: [logo()],
