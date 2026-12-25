@@ -129,7 +129,7 @@ const store = new SongStore(storage);
 /** Says to this browser's other tabs that the practice log has changed, where the browser can. */
 let logTabs: BroadcastChannel | null = null;
 try {
-  logTabs = new BroadcastChannel('gaanersathi.log');
+  logTabs = new BroadcastChannel('torongini.log');
 } catch {
   logTabs = null;
 }

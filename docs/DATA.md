@@ -71,7 +71,7 @@ exactly as before.
 ## Song files (export, backup, import)
 
 ```json
-{ "format": "gaaner-sathi", "version": 1, "exported": "2026-10-09",
+{ "format": "torongini", "version": 1, "exported": "2026-10-09",
   "songs": [ { "title": "...", "taal": "...", "tempo": 100, "saKey": 0, "saOct": 4, "startOn": 1, "text": "...",
                "tags": ["..."], "fav": true, "exercise": true, "notes": "...", "sound": { } } ] }
 ```
@@ -104,7 +104,7 @@ exactly as before.
 
 ## Settings
 
-`gaanersathi.prefs.v1` in `localStorage`, per device. The first time, they start from the
+`torongini.prefs.v1` in `localStorage`, per device. The first time, they start from the
 prototype's (`swaralipi.prefs.v1`). Older keys are migrated on load: `extra` → `layers`, and
 `dropGuide` → `guideLoop: 'first'`.
 
@@ -190,7 +190,7 @@ keeps the Sa and tempo it was sung in (`sa`, `flat`).
 **Back up or export → Everything** (the Music library, beside the sort; Rinat, 2026-10-22) saves `<when> - Everything - Backup.json` (src/app/backup.ts):
 
 ```json
-{ "format": "gaaner-sathi-backup", "version": 1, "exported": "2026-10-22T10:00:00.000Z", "about": "…",
+{ "format": "torongini-backup", "version": 1, "exported": "2026-10-22T10:00:00.000Z", "about": "…",
   "songs": [ { "id": "song-…", "updatedAt": 1791544356355, "title": "…", "text": "…", … } ],
   "routines": [ { "id": "rw-…", "name": "…", "items": [ … ], "updatedAt": … } ],
   "prefs": { … }, "log": [ … ],
@@ -221,8 +221,8 @@ keeps the Sa and tempo it was sung in (`sa`, `flat`).
   "the rest were here already" only when there was a rest. With its settings, the app opens
   again only when everything was kept; otherwise the message stays and the settings are used
   at the next refresh. Until then the bar said "Restored 12 songs" whatever the writes did.
-- **Its name:** Import reads `format` `gaaner-sathi-backup` and `torongini-backup`, the id it
-  will have once the storage takes the app's new name (Storage, below).
+- **Its name:** Import reads `format` `torongini-backup` and `gaaner-sathi-backup`, the id it had
+  until the storage took the app's new name (Storage, below).
 - **A session's line (from 2026-11-15).** Each session is one line of the file, oldest first.
   Its `pitch` is the session's detail (Session detail, below) written small, as what the
   microphone heard was four fifths of a backup:
@@ -250,22 +250,22 @@ keeps the Sa and tempo it was sung in (`sa`, `flat`).
 
 ## Storage
 
-The keys and names here, and the files' `format` ids, keep the app's first name, Gaaner Sathi:
-the app became Torongini on 2026-11-13, and renaming them would leave everything saved behind.
-They take the new name once Rinat has exported the songs to keep, best with the move to
-torongini.com, where the storage starts empty anyway (docs/DECISIONS.md, 2026-11-13). Import
-already reads backups and files of takes under both names (2026-11-16).
+The keys and names here, and the files' `format` ids, took the app's name with the move to
+torongini.com (2026-12-25), where the storage starts empty anyway; until then they were
+`gaanersathi…` and `gaaner-sathi…`, from its first name, Gaaner Sathi. What was saved under
+those is not read from the browser: it crosses in a backup and a file of takes, which Import
+reads under both names for good (docs/DECISIONS.md, 2026-11-13 and 2026-12-25).
 
 | Key | Holds |
 |---|---|
-| `gaanersathi.songs.v1` | This app's songs, `{ [id]: song }`; each save changes only its own song |
-| `gaanersathi.hidden.v1` | Ids of prototype songs deleted in this app (hidden, not destroyed) |
-| `gaanersathi.prefs.v1` | Settings (above) |
-| `gaanersathi.log.v1` | The practice log as it was kept until 2026-11-15, `[entry, …]`, oldest first: moved into the database when found (below), and still the log where a browser has no database (each entry appended to what is stored, so another tab's entries survive) |
-| `gaanersathi.routines.v1` | Rewaz routines, `{ [id]: routine }`; each save changes only its own routine |
+| `torongini.songs.v1` | This app's songs, `{ [id]: song }`; each save changes only its own song |
+| `torongini.hidden.v1` | Ids of prototype songs deleted in this app (hidden, not destroyed) |
+| `torongini.prefs.v1` | Settings (above) |
+| `torongini.log.v1` | The practice log as it was kept until 2026-11-15, `[entry, …]`, oldest first: moved into the database when found (below), and still the log where a browser has no database (each entry appended to what is stored, so another tab's entries survive) |
+| `torongini.routines.v1` | Rewaz routines, `{ [id]: routine }`; each save changes only its own routine |
 | `swaralipi.songs.v1`, `swaralipi.prefs.v1` | The prototype's songs and settings: read, never written |
-| IndexedDB `gaanersathi` (version 2) | Takes: store `takes` (their details, indexed by `song`) and store `audio` (`{ id, pcm }`, the samples), so listing never loads sound. Sessions: store `sessions` (version 2, 2026-10-20), each session's detail keyed by its log entry's `at` (src/app/db.ts) |
-| IndexedDB `gaanersathi-log` (version 1) | The practice log (2026-11-15): store `log`, each entry keyed by its `at` (src/app/db.ts → LogDB, src/app/store.ts → LogStore) |
+| IndexedDB `torongini` (version 2) | Takes: store `takes` (their details, indexed by `song`) and store `audio` (`{ id, pcm }`, the samples), so listing never loads sound. Sessions: store `sessions` (version 2, 2026-10-20), each session's detail keyed by its log entry's `at` (src/app/db.ts) |
+| IndexedDB `torongini-log` (version 1) | The practice log (2026-11-15): store `log`, each entry keyed by its `at` (src/app/db.ts → LogDB, src/app/store.ts → LogStore) |
 
 - Songs are saved on edit with a 900 ms pause, flushed when the page is hidden, closed
   (`pagehide`, 2026-11-16: closing a tab within the pause lost the last edit) or another song
@@ -297,17 +297,16 @@ already reads backups and files of takes under both names (2026-11-16).
   opens, so Progress reads it at once as before; a session shows in the log straightaway and is
   kept in the background, and one that could not be kept is taken back out and said so in the
   bar under the top section. Tabs tell each other of a change (a `BroadcastChannel`,
-  `gaanersathi.log`) and read the log again.
-- *Moving it across:* what a browser has in `gaanersathi.log.v1` is put into the database as
+  `torongini.log`) and read the log again.
+- *Moving it across:* what a browser has in `torongini.log.v1` is put into the database as
   the page opens, the database is read back to check that every entry arrived, and only then
   is the old copy removed. If the database will not open or will not take it, nothing is
   removed and the log goes on in localStorage. A page still open from before the change writes
   its sessions to localStorage; the next change or visit takes them in.
-- *Why a database of its own:* a third version of `gaanersathi` with one more store would
+- *Why a database of its own:* a third version of `torongini` with one more store would
   have closed that database under any page still open from before, which could then keep no
   take and no session's detail until refreshed. A new database touches nothing an older page
-  uses. (When the storage takes the app's new name, docs/DECISIONS.md, 2026-11-13, the
-  two can become one.)
+  uses.
 - **The browser is asked to keep it (2026-11-15; src/app/keep.ts).** A browser may clear
   everything a site keeps when the device runs short of space, unless the site asked for it to
   be kept and the browser agreed (`navigator.storage.persist()`); until then the app never
@@ -362,7 +361,7 @@ Entries are checked when read (damaged ones skipped, numbers clamped). About 150
 
 **Download all practice data** (the foot of Progress, Rinat 2026-10-20: "I assume download log
 button exports all data as one file") saves `<yyyy.mm.dd_hh.mm.ss> - All practice - Data.json`:
-`{ "format": "gaaner-sathi-log", "version": 2, "exported", "about_this_file", "file",
+`{ "format": "torongini-log", "version": 2, "exported", "about_this_file", "file",
 "songs_as_played", "sessions" }`. The brief (`PRACTICE_BRIEF`) tells any AI what the app is and
 how to read the file (its notation, time and scoring parts are the For AI file's). Each of
 `sessions`, oldest first, is the log entry in words (when, seconds, song, lines from 1, rounds,
@@ -453,7 +452,7 @@ take's WAV, named as a take downloaded alone is (two of the same second get " (2
 `takes.json`:
 
 ```json
-{ "format": "gaaner-sathi-takes", "version": 1, "exported": "2026-11-16T00:56:51.000Z",
+{ "format": "torongini-takes", "version": 1, "exported": "2026-11-16T00:56:51.000Z",
   "takes": [ { "id": "take-…", "song": "song-…", "title": "…", "at": …, …, "file": "<when> - <title> - Recording.wav" } ] }
 ```
 

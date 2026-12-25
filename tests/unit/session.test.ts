@@ -299,7 +299,7 @@ describe('all practice as one file', () => {
     const f = JSON.parse(practiceFileParts(log, [d1, d2], '2026-10-20', T0 + 120_000).join(''));
     expect(JSON.parse(practiceFileParts(log, [d1], '2026-10-20', T0, 'Amar').join('')).file.kind).toContain('one song, “Amar”');
     expect(Object.keys(f)).toEqual(['format', 'version', 'exported', 'about_this_file', 'file', 'songs_as_played', 'sessions']);
-    expect(f).toMatchObject({ format: 'gaaner-sathi-log', version: 2, exported: '2026-10-20' });
+    expect(f).toMatchObject({ format: 'torongini-log', version: 2, exported: '2026-10-20' });
     expect(f.about_this_file).toEqual(JSON.parse(JSON.stringify(PRACTICE_BRIEF)));
     expect(f.file).toMatchObject({ sessions: 3, sessions_with_detail: 2 });
     // Both sessions played the same song the same way: one version.

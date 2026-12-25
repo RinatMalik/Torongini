@@ -37,7 +37,7 @@ export interface LogEntry {
 export const MIN_LOG_SECS = 10;
 
 /** The practice data's file (Progress → Download all practice data; aifile.ts). */
-export const LOG_FILE_FORMAT = 'gaaner-sathi-log';
+export const LOG_FILE_FORMAT = 'torongini-log';
 
 const num = (v: unknown, lo: number, hi: number): number | null =>
   typeof v === 'number' && Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : null;

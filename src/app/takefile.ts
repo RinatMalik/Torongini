@@ -10,9 +10,9 @@ import { cleanTake, type Take } from '../core/practice/take';
 import { exportName, stamp } from './filenames';
 import { isZip, zipData, zipFiles, ZipWriter, type ReadBytes } from './zip';
 
-export const TAKES_FORMAT = 'gaaner-sathi-takes';
-/** Its names: this one, and the one it will have once the storage takes the app's new name. */
-const TAKES_FORMATS: readonly string[] = [TAKES_FORMAT, 'torongini-takes'];
+export const TAKES_FORMAT = 'torongini-takes';
+/** Its names: this one, and the one it had until the storage took the app's new name. */
+const TAKES_FORMATS: readonly string[] = [TAKES_FORMAT, 'gaaner-sathi-takes'];
 export const TAKES_LIST = 'takes.json';
 
 /** A take's file name, named as a session's files are (Rinat, 2026-10-21), so it lists beside

@@ -58,7 +58,7 @@ describe('data matches the prototype', () => {
     const song = normalize({ id: 'x', title: 'Song', taal: 'ektal', tempo: 77, saKey: 2, saOct: 5, startOn: 3, text: 'S R G', updatedAt: 5 });
     expect(canon(songForFile(song))).toBe(canon(protoFile.songForFile(song)));
     expect(songFileText([song], '2026-10-10')).toBe(
-      JSON.stringify({ format: 'gaaner-sathi', version: 1, exported: '2026-10-10', songs: [protoFile.songForFile(song)] }, null, 2),
+      JSON.stringify({ format: 'torongini', version: 1, exported: '2026-10-10', songs: [protoFile.songForFile(song)] }, null, 2),
     );
     for (const t of ['Example · A', 'Typing example · Sa Re Ga letters', 'উদাহরণ · গান', '১ · লম্বা স্বর', 'Example·B', 'Examples · C', 'My song']) {
       expect(stripExamplePrefix(t)).toBe(protoStripExamplePrefix(t));

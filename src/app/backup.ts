@@ -21,11 +21,10 @@ import { FILE_VERSION, songForFile } from '../core/song/file';
 import { uniqueTitle } from '../core/song/library';
 import { newId, normalize, type Song } from '../core/song/model';
 
-export const BACKUP_FORMAT = 'gaaner-sathi-backup';
-/** Every name a backup's `format` may have: this one, and the one it will have once the storage
- * takes the app's new name (DECISIONS.md, 2026-11-13), so that a page from before that release
- * can still restore a backup made after it. */
-export const BACKUP_FORMATS: readonly string[] = [BACKUP_FORMAT, 'torongini-backup'];
+export const BACKUP_FORMAT = 'torongini-backup';
+/** Every name a backup's `format` may have: this one, and the one it had until the storage took
+ * the app's new name (DECISIONS.md, 2026-12-25), read forever. */
+export const BACKUP_FORMATS: readonly string[] = [BACKUP_FORMAT, 'gaaner-sathi-backup'];
 /** Whether a file's text may be a backup, before it is read as one. */
 export const mayBeBackup = (txt: string): boolean => BACKUP_FORMATS.some((f) => txt.includes(f));
 /** A backup's most bytes. A file is read before it is known to be one, so files of songs may be

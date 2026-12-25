@@ -3,7 +3,7 @@
 // opens (src/core/notation/taalmap.ts → inOneTaal); the guide's volume and mute
 // (src/audio/sound.ts); Back up or export → Everything, and its restore (src/app/backup.ts).
 import { describe, expect, it } from 'vitest';
-import { BACKUP_FORMAT, backupFile, backupWords, readBackup, restoredPrefs, restorePlan, sessionLine, type Backup } from '../../src/app/backup';
+import { BACKUP_FORMAT, backupFile, backupWords, mayBeBackup, readBackup, restoredPrefs, restorePlan, sessionLine, type Backup } from '../../src/app/backup';
 import { DEFAULT_PREFS, loadPrefs, STORE_KEYS, type KeyValueStore } from '../../src/app/store';
 import { taalPickHTML } from '../../src/app/view';
 import { createEngine } from '../../src/audio/engine';
@@ -156,12 +156,26 @@ describe('Back up or export → Everything', () => {
   });
 
   it('is told from a file of songs, which an import of songs still reads from it', () => {
-    expect(readBackup('{"format":"gaaner-sathi","version":1,"songs":[]}')).toBeNull();
+    expect(readBackup('{"format":"torongini","version":1,"songs":[]}')).toBeNull();
     expect(readBackup('not json')).toBeNull();
     expect(readBackup('[]')).toBeNull();
     const txt = fileOf(BACKUP);
     expect(JSON.parse(txt).format).toBe(BACKUP_FORMAT);
     expect(songsFromFile(txt).map((s) => s.title)).toEqual(['Amar sonar bangla', 'Ekla cholo']);
+  });
+
+  it('still reads a backup saved under the app\'s first name (before 2026-12-25)', () => {
+    expect(BACKUP_FORMAT).toBe('torongini-backup');
+    const now = fileOf(BACKUP);
+    const old = now.replace('"format":"torongini-backup"', '"format":"gaaner-sathi-backup"');
+    expect(old).not.toBe(now);
+    expect(mayBeBackup(old)).toBe(true);
+    const plain = (t: string) => {
+      const b = readBackup(t)!;
+      return { ...b, sessions: b.sessions.map((s) => s.read()) };
+    };
+    expect(plain(old)).toEqual(plain(now));
+    expect(plain(old).songs).toHaveLength(2);
   });
 
   it('skips what it cannot read', () => {

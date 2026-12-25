@@ -67,11 +67,22 @@ describe('a file of takes', () => {
     expect(Array.from(s2!.samples)).toEqual(Array.from(p2));
   });
 
+  it('still reads a file of takes saved under the app\'s first name (before 2026-12-25)', async () => {
+    const t = take('take-1', 1000);
+    const pcm = tone(4000, 3);
+    const z = new ZipWriter();
+    const list = JSON.stringify({ format: 'gaaner-sathi-takes', version: 1, exported: '2026-12-01T10:00:00.000Z', takes: [{ ...t, file: 'a.wav' }] });
+    const file = join([...z.add('a.wav', wavFile(pcm, t.rate), t.at), ...z.add(TAKES_LIST, new TextEncoder().encode(list), t.at), ...z.finish()]);
+    const got = (await readTakes(reader(file), file.length))!;
+    expect(got.takes.map((x) => x.take)).toEqual([t]);
+    expect(Array.from((await got.sound('a.wav'))!.samples)).toEqual(Array.from(pcm));
+  });
+
   it('is not taken for one when it is another ZIP', async () => {
     const z = new ZipWriter();
     const other = join([...z.add('notes.txt', new TextEncoder().encode('{}'), 0), ...z.finish()]);
     expect(await readTakes(reader(other), other.length)).toBeNull();
-    const text = new TextEncoder().encode('{"format":"gaaner-sathi-backup"}');
+    const text = new TextEncoder().encode('{"format":"torongini-backup"}');
     expect(await readTakes(reader(text), text.length)).toBeNull();
   });
 

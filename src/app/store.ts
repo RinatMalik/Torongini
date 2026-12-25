@@ -27,15 +27,15 @@ export const STORE_KEYS = {
   legacySongs: 'swaralipi.songs.v1',
   legacyPrefs: 'swaralipi.prefs.v1',
   /** This app's songs: { [id]: song without its id }, the prototype's shape. */
-  songs: 'gaanersathi.songs.v1',
+  songs: 'torongini.songs.v1',
   /** Ids of the prototype's songs deleted in this app. */
-  hidden: 'gaanersathi.hidden.v1',
-  prefs: 'gaanersathi.prefs.v1',
+  hidden: 'torongini.hidden.v1',
+  prefs: 'torongini.prefs.v1',
   /** The practice log as it was kept until 2026-11-15, [entry, …], oldest first: moved into the
    * database when found, and still the log where a browser has no database. */
-  log: 'gaanersathi.log.v1',
+  log: 'torongini.log.v1',
   /** Rewaz routines: { [id]: routine without its id }. */
-  routines: 'gaanersathi.routines.v1',
+  routines: 'torongini.routines.v1',
 } as const;
 
 /** Why a write failed: storage full, or blocked (private mode, site data off). */

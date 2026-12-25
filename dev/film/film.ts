@@ -617,9 +617,9 @@ function practiceLog(): LogEntry[] {
 async function setUp(): Promise<{ duration: number; width: number; height: number }> {
   // The app in the film starts on the film's song, empty, ready to be typed.
   localStorage.clear();
-  localStorage.setItem('gaanersathi.songs.v1', JSON.stringify({ [SONG_ID]: filmSong('') }));
-  localStorage.setItem('gaanersathi.log.v1', JSON.stringify(practiceLog()));
-  localStorage.setItem('gaanersathi.prefs.v1', JSON.stringify({
+  localStorage.setItem('torongini.songs.v1', JSON.stringify({ [SONG_ID]: filmSong('') }));
+  localStorage.setItem('torongini.log.v1', JSON.stringify(practiceLog()));
+  localStorage.setItem('torongini.prefs.v1', JSON.stringify({
     theme: 'light', script: 'bn', lastSong: SONG_ID, tab: 'edit', editMode: 'text', padFold: true, countIn: false,
     droneType: 'tanpura', droneVol: 0.5, beat: START_BEAT, reeds: START_REEDS, fills: true, layers: LAYERS,
   }));

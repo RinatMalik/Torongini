@@ -1,12 +1,12 @@
 /**
  * Song files: export, back up, import (docs/DATA.md → File format). Keep reading version 1
- * forever; the importer never checks `format`, so files from before the rename
- * ("swaralipi-player") import too.
+ * forever; the importer never checks `format`, so files from before the app's renames
+ * ("swaralipi-player", "gaaner-sathi") import too.
  */
 import type { Song } from './model';
 import type { SongSound } from './sound';
 
-export const FILE_FORMAT = 'gaaner-sathi';
+export const FILE_FORMAT = 'torongini';
 export const FILE_VERSION = 1;
 
 export const IMPORT_LIMITS = {

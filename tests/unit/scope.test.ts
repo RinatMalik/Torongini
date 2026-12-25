@@ -74,12 +74,12 @@ describe('no Sa on a rewaz routine any more (Rinat, 2026-11-13: "that didn\'t he
     const r = cleanRoutine('r', { name: 'R', items: item, updatedAt: 1, sa: { saKey: 0, saOct: 3 } })!;
     expect(r).not.toHaveProperty('sa');
     const S = new Memory();
-    S.setItem('gaanersathi.routines.v1', JSON.stringify({ r: { name: 'R', items: item, updatedAt: 1, sa: { saKey: 0, saOct: 3 } } }));
+    S.setItem('torongini.routines.v1', JSON.stringify({ r: { name: 'R', items: item, updatedAt: 1, sa: { saKey: 0, saOct: 3 } } }));
     const store = new RoutineStore(S);
     const got = store.load().get('r')!;
     expect(got).not.toHaveProperty('sa');
     store.save(got);
-    expect(JSON.parse(S.getItem('gaanersathi.routines.v1')!).r).not.toHaveProperty('sa');
+    expect(JSON.parse(S.getItem('torongini.routines.v1')!).r).not.toHaveProperty('sa');
   });
 
   it('is not offered in its settings, nor said beside its name', () => {

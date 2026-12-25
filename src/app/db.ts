@@ -8,16 +8,16 @@ import type { LogEntry } from '../core/practice/log';
 import { cleanSession, type SessionDetail } from '../core/practice/session';
 import type { LogBackend } from './store';
 
-const DB = 'gaanersathi';
+const DB = 'torongini';
 /** 1: takes and audio; 2: sessions. */
 const DB_VERSION = 2;
 /**
- * The practice log's database. Its own, rather than a third version of `gaanersathi` with one
+ * The practice log's database. Its own, rather than a third version of `torongini` with one
  * more store: upgrading a database closes it under every page still open from before, and such
  * a page could then keep no take and no session's detail until it was refreshed. A new database
  * touches nothing an older page uses.
  */
-const LOG_DB = 'gaanersathi-log';
+const LOG_DB = 'torongini-log';
 
 let outdated: (() => void) | null = null;
 /** `fn` is called when a page opened later, of a newer copy of the app, has upgraded a database
