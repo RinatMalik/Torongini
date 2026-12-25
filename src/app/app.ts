@@ -74,6 +74,8 @@ import { isZip } from './zip';
 import { initVoice, type SaChoice, type VoiceUI } from './voice';
 import { initSongs, LIB_ORDER } from './songs';
 import { firstDifference, TextUndo } from './undo';
+import { PLAY_EXERCISE, PLAY_OWN } from './uses';
+import { countUse } from './visits';
 import { loadPrefs, LogStore, RoutineStore, savePrefs as writePrefs, SongStore, STORE_KEYS, TABS, type KeyValueStore, type Tab, type WriteResult } from './store';
 import * as V from './view';
 
@@ -448,6 +450,7 @@ function play(ask: PlayAsk = pickedLines(), at: { s: number; pass: number } | nu
   if (!r) return;
   asked = { ...ask, from: r.from, to: r.to, loop };
   if (!ask.check && !at) {
+    countUse(current.example ? PLAY_EXERCISE : PLAY_OWN);
     startRun(r.from, r.to, loop);
     startTakeRun(r.from, loop, playSeconds(parsed, baseTempoAt, r.from, loop || ask.upTo ? r.to : undefined));
   }

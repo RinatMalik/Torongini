@@ -11,6 +11,9 @@
  * gesture) leaves this. F turns it on and off on Practice; Esc leaves it.
  */
 
+import { FULL_SCREEN } from './uses';
+import { countUse } from './visits';
+
 export interface FullHost {
   /** Full screen came on or went: the lines laid out again, the screen kept awake or let sleep. */
   changed(on: boolean): void;
@@ -55,6 +58,7 @@ export function initFull(host: FullHost): Full {
     if (want === on) return;
     on = want;
     if (on) {
+      countUse(FULL_SCREEN);
       for (const m of moved) {
         m.el.before(m.mark);
         bar.append(m.el);
