@@ -36,7 +36,7 @@ export const USES: readonly Use[] = [
   { at: '#newBtn, [data-new]', name: 'New song' },
   { at: '#boxes input', name: 'Write notation: beat boxes' },
   { at: '#notation', name: 'Write notation: free text' },
-  { at: '#rwRoutines [data-act="start"]', name: 'Start a rewaz' },
+  { at: '#rwRoutines :is([data-act="start"], [data-act="startfull"])', name: 'Start a rewaz' },
   { at: '#vLowBtn, #vHighBtn', name: 'Find my range' },
   { at: '#hStart', name: 'Hold a note' },
   { at: '#pReport, [data-report], [data-sreport], [data-dayreport]', name: 'Report' },

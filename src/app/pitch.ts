@@ -147,7 +147,7 @@ export function initPitch(host: PitchHost): PitchUI {
 
   const WAITING = 'The microphone listens while the song plays. Press play and sing.';
   /** After a run: how to look back at it. */
-  const REVIEW = 'Tap a line to open it and see how you sang each beat.';
+  const REVIEW = 'Tap any line to open them all and see how you sang each beat.';
 
   /** "Check my pitch" switched on: ready for the next play (or listening now, if playing). */
   function turnOn(): void {

@@ -110,9 +110,7 @@ function wordsHTML(rows: readonly string[] | undefined): string {
  * per beat, laid out
  * `--cols` across by the page: the notes, the words, a mark for how the beat was sung, and the
  * pitch strip with a bar for each note sounding in the beat (inset where a note starts or ends,
- * so repeated notes show as two). The first beat of each vibhag is marked by its kind. A
- * button, shown only when focused (a tap or click anywhere on the line does the same), opens
- * the line in full.
+ * so repeated notes show as two). The first beat of each vibhag is marked by its kind.
  */
 export function linesHTML(P: ParsedSong, taals: TaalInfo | Taals, off: number, script: Script): string {
   const M = asTaals(taals, off);
@@ -148,8 +146,7 @@ export function linesHTML(P: ParsedSong, taals: TaalInfo | Taals, off: number, s
     }
     html += '<div class="pll' + (words ? ' words' : '') + '" data-n="' + it.n + '" data-lo="' + r.lo + '" data-hi="' + r.hi + '">' +
       '<button type="button" class="pln" data-n="' + it.n + '" aria-label="Play from line ' + (it.n + 1) + '"><span class="plnum">' + (it.n + 1) + '</span><span class="plst"></span><span class="plsc"></span></button>' +
-      '<div class="plbeats">' + cells + '</div>' +
-      '<button type="button" class="plopen" data-o="' + it.n + '" aria-expanded="false">Show line ' + (it.n + 1) + ' in full</button></div>';
+      '<div class="plbeats">' + cells + '</div></div>';
   }
   return html;
 }
@@ -282,8 +279,13 @@ export interface LinesHost {
   /** Full screen is on: the lines fill the screen, the strip of the line being sung as tall as
    * the rest leaves room for, its notes named up its side. */
   full(): boolean;
-  /** Expand all is on: every line opened, for every song and through every run. */
+  /** Every line is open: by Expand all or a tap on a line, for every song and through every run;
+   * in full screen, by a tap there. */
   allOpen(): boolean;
+  /** A tap on a line: every line opened, or closed again. It lays the lines out again (refresh). */
+  toggleAll(): void;
+  /** Sound is playing (not paused): the view follows the line being sung. */
+  playing(): boolean;
   /** Where the loudness gauge goes in place of the end of the line being sung: full screen's
    * panel for it when that is showing, else null. */
   loudBox(): HTMLElement | null;
@@ -348,13 +350,13 @@ export function initLines(host: LinesHost): LinesUI {
   /** The song's notes by beat, and the notes named up the strip in full screen (line and pitches). */
   let byBeat: number[][] = [];
   let axisKey = '';
-  /** Lines opened to full size, to look back at how they were sung (Rinat, 2026-10-19). */
-  const opened = new Set<number>();
-  /** Every line opened by Expand all (Rinat, 2026-11-13: "currently when a line is clicked it
-   * expands. would like to have a way, maybe a button, to expand all"), as shown: not in full
-   * screen, where the line being sung needs the room. */
+  /** Every line open at full size, to read ahead or look back at how it was sung (Rinat,
+   * 2026-10-19 and 2026-11-13), as drawn now. One line opened alone until 2026-12-25 ("it goes to
+   * the next line so quickly that there isn't a lot of time to grasp the information"). */
   let allShown = false;
-  let revealTimer = 0;
+  /** The line tapped while nothing plays, and how far down the view it was: it stays there while
+   * the lines above it grow or shrink. */
+  let held: { el: HTMLElement; y: number } | null = null;
   let cur = -1;
   /** The line sung before the one being sung (shrinking for a quarter second after the change). */
   let wasCur = -1;
@@ -406,7 +408,7 @@ export function initLines(host: LinesHost): LinesUI {
     dot.remove();
     fig.el?.remove();
     ld.remove();
-    opened.clear();
+    held = null;
     list.innerHTML = html;
     lines = Array.from(list.querySelectorAll<HTMLElement>('.pll'));
     cellsOf.clear();
@@ -447,7 +449,10 @@ export function initLines(host: LinesHost): LinesUI {
     // that eight beats still go across a 360 px screen.
     const gw = loudShown ? parseFloat(getComputedStyle(view).getPropertyValue('--gw')) || 0 : 0;
     const phone = matchMedia('(max-width:520px)').matches;
-    const cols = columnsFor(maxBeats, view.clientWidth - numW - gw - 2, phone ? (loudShown ? 30 : 32) : 46);
+    const wide = view.clientWidth - numW - gw - 2;
+    const cols = columnsFor(maxBeats, wide, phone ? (loudShown ? 30 : 32) : 46);
+    // Beats too narrow for "never reached" under them say it short.
+    list.classList.toggle('tight', wide / cols < 84);
     if (cols !== shownCols) {
       shownCols = cols;
       list.style.setProperty('--cols', String(cols));
@@ -461,8 +466,8 @@ export function initLines(host: LinesHost): LinesUI {
     // Many lines shown, or full screen (where the line being sung's strip needs the room): the
     // other lines compact.
     view.classList.toggle('dense', rows >= 9 || host.full());
-    // A line's usual height: a small one's, or with every line opened (Expand all) an opened one's,
-    // so the lines shown are counted at the size they are.
+    // A line's usual height: a small one's, or with every line open an open one's, so the lines
+    // shown are counted at the size they are.
     const rest = lines.filter((_, i) => i !== cur && i !== cur + 1);
     const small = rest.filter((l) => !l.classList.contains('open'));
     const pool = (small.length ? small : rest).map((l) => l.offsetHeight).sort((a, b) => a - b);
@@ -495,15 +500,20 @@ export function initLines(host: LinesHost): LinesUI {
     // The line's beats above its strip's rows (its number box, with the taal figure, may stand
     // taller than that, and then the strip grows into its height).
     const c0 = w.parentElement!;
-    const own = 1 + c0.offsetTop + r * w.offsetTop;
-    const least = Math.min(56, Math.max(28, Math.floor((view.clientHeight - 2 - own) / r)));
+    // Open, each row also has the numbers under its strip.
+    const under = (allShown && parseFloat(getComputedStyle(c0, '::after').height)) || 0;
+    const own = 1 + c0.offsetTop + r * (w.offsetTop + under);
+    const alone = Math.floor((view.clientHeight - 2 - own) / r);
+    const least = Math.min(56, Math.max(28, alone));
     let rest = own + (last - z) * smallH;
     for (let i = first; i <= z; i++) if (i !== cur) rest += i === wasCur ? smallH : lines[i]!.offsetHeight;
     for (let el: Element | null = cur < k ? list.firstElementChild : lines[first]!; el; el = el.nextElementSibling) {
       if (el.classList.contains('plhd')) rest += (el as HTMLElement).offsetHeight;
       if (el === lines[z]) break;
     }
-    const row = Math.max(least, Math.floor((view.clientHeight - 2 - rest) / r));
+    // With every line open, its strip is as tall as theirs (styles: --sh), as far as it fits whole.
+    const open = Math.floor((Math.min(140, Math.max(84, innerHeight * 0.15)) * (1 + 0.3 * (r - 1))) / r);
+    const row = Math.max(least, allShown ? Math.min(open, alone) : Math.floor((view.clientHeight - 2 - rest) / r));
     view.style.setProperty('--fsh', row + 'px');
     axis(cur, row, cols);
     if (scroll) scrollTo(false);
@@ -538,9 +548,15 @@ export function initLines(host: LinesHost): LinesUI {
     clearTimeout(layoutTimer);
     layoutTimer = window.setTimeout(() => {
       layout();
-      scrollTo(false);
+      follow();
+      held = null;
     }, 320);
-    scrollTo(false);
+    follow();
+  }
+  /** Keep in view what should be: the line tapped where it was, else the line being sung. */
+  function follow(): void {
+    if (held) view.scrollTop = held.el.offsetTop - held.y;
+    else scrollTo(false);
   }
 
   /** How many lines sit above the one being sung (two, by default). */
@@ -563,9 +579,9 @@ export function initLines(host: LinesHost): LinesUI {
       clearTimeout(settleTimer);
       settleTimer = window.setTimeout(() => scrollTo(smooth), 300);
     }
-    // Full screen on a short screen (a phone on its side): the line being sung all in view,
-    // fewer lines above it if need be.
-    if (host.full()) {
+    // Full screen on a short screen (a phone on its side), or every line open: the line being sung
+    // all in view, fewer lines above it if need be.
+    if (host.full() || allShown) {
       const at = L.offsetTop - list.offsetTop;
       top = Math.min(at, Math.max(top, at + L.offsetHeight - view.clientHeight));
     }
@@ -587,6 +603,7 @@ export function initLines(host: LinesHost): LinesUI {
     playingNow = playing;
     if (n !== was) {
       cur = n;
+      held = null;
       lines[was]?.classList.remove('cur');
       // Its beats were faded as they went by; the line as a whole is now (while playing).
       for (const el of lines[was]?.querySelectorAll('.plb.past') ?? []) el.classList.remove('past');
@@ -600,7 +617,7 @@ export function initLines(host: LinesHost): LinesUI {
         gridFor(n);
       }
       placeLoud();
-      if (lines[was] && !opened.has(was)) clearGrid(was);
+      if (lines[was] && !allShown) clearGrid(was);
       for (const k of [was, was + 1, n, n + 1]) setState(k);
       if (!playing) beat(-1);
       wasCur = was;
@@ -777,50 +794,36 @@ export function initLines(host: LinesHost): LinesUI {
     } else dot.remove();
   }
 
-  // ── Lines opened ─────────────────────────────────────────────────────────────
+  // ── Every line open ──────────────────────────────────────────────────────────
 
-  function setOpen(n: number, on: boolean): void {
-    const L = lines[n];
-    if (!L) return;
-    if (on) opened.add(n);
-    else opened.delete(n);
-    L.classList.toggle('open', on);
-    L.querySelector('.plopen')?.setAttribute('aria-expanded', String(on));
-    if (on) gridFor(n);
-    else if (n !== cur) clearGrid(n);
-  }
-
-  /** Every line opened, or closed again, as Expand all and full screen say. */
+  /** Every line opened, or closed again, as the host says. */
   function applyAll(): void {
-    const want = host.allOpen() && !host.full();
+    const want = host.allOpen();
     if (want === allShown) return;
     allShown = want;
-    lines.forEach((_, i) => setOpen(i, want));
+    lines.forEach((L, i) => {
+      L.classList.toggle('open', want);
+      if (want) gridFor(i);
+      else if (i !== cur) clearGrid(i);
+    });
   }
 
-  /** Scroll the view so a line opened shows whole (its top, if it is taller than the view). */
-  function reveal(n: number): void {
-    const L = lines[n];
-    if (!L) return;
-    const top = L.offsetTop - list.offsetTop;
-    let to = view.scrollTop;
-    if (top + L.offsetHeight > to + view.clientHeight) to = top + L.offsetHeight - view.clientHeight;
-    if (top < to) to = top;
-    if (Math.abs(to - view.scrollTop) > 1) view.scrollTo({ top: to, behavior: reduced() ? 'auto' : 'smooth' });
-  }
-
-  // A tap or click on a line (not its number box, which plays from it) opens or closes it.
+  // A tap or click on a line (not its number box, which plays from it) opens every line, and the
+  // next closes them, leaving the line being sung large (Rinat, 2026-12-25).
   list.addEventListener('click', (e) => {
     const t = e.target as Element;
     if (t.closest('.pln')) return;
     const L = t.closest<HTMLElement>('.pll');
     if (!L) return;
-    const n = +L.dataset.n!;
-    const on = !opened.has(n);
-    setOpen(n, on);
-    clearTimeout(revealTimer);
-    // Once it has grown (a quarter second).
-    if (on) revealTimer = window.setTimeout(() => reveal(n), 280);
+    held = host.playing() ? null : { el: L, y: L.offsetTop - view.scrollTop };
+    host.toggleAll();
+    // The lines grow or shrink over a quarter second (refresh checks once more after it).
+    const end = performance.now() + 300;
+    const step = (): void => {
+      follow();
+      if (performance.now() < end) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   });
 
   /** The loudness gauge goes at the end of the line being sung, while it is on; in full screen's
@@ -925,8 +928,6 @@ export function initLines(host: LinesHost): LinesUI {
       showScore(n, score);
     },
     clearRun() {
-      // A new run closes the lines opened to look back at the last, unless every line is open.
-      if (!allShown) for (const n of [...opened]) setOpen(n, false);
       scores.clear();
       for (const box of list.querySelectorAll<HTMLElement>('.pln.scored')) {
         box.classList.remove('scored');

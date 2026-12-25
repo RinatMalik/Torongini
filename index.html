@@ -234,6 +234,8 @@
            third and large, with its pitch strip; src/app/lines.ts. -->
       <section class="pl" id="pl" aria-label="The song, line by line">
         <p class="plmsg" id="plMsg" aria-live="polite" hidden></p>
+        <!-- Expand all is not showing in full screen: for the keyboard, as a tap on a line there. -->
+        <button type="button" class="plopen" id="plFullAll" aria-controls="plList">Open or close every line</button>
         <div class="plview" id="plView"><div class="pllist" id="plList"></div></div>
         <!-- In full screen, the break between rewaz items: what comes next, counting down. -->
         <div class="fbreak" id="fullBreak" hidden><span class="fbnext" id="fbNext"></span><b class="fbtitle" id="fbTitle"></b><span class="fbwhat" id="fbWhat"></span><span class="fbcount" id="fbCount"></span><button type="button" class="btn" id="fbNow">Start now</button></div>
@@ -252,7 +254,7 @@
              practice settings just one line … lines shown, being sung and measure delay"; then
              "move the line … to the end of the notation window. like a footer of that window"). -->
         <div class="psets" role="group" aria-label="Practice settings">
-          <div class="mx"><button type="button" class="btn" id="plAllBtn" aria-controls="plList" title="Every line at full size, with its pitch strip, for every song until collapsed again">Expand all</button></div>
+          <div class="mx"><button type="button" class="btn" id="plAllBtn" aria-controls="plList" title="Every line at full size, with its pitch strip, for every song until collapsed again (or tap any line)">Expand all</button></div>
           <div class="mx"><span class="lab2" id="plRowsLab">Lines shown</span>
             <div class="seg" id="plRowsSeg" role="group" aria-labelledby="plRowsLab"><button type="button" data-v="5">5</button><button type="button" data-v="7">7</button><button type="button" data-v="9">9</button><button type="button" data-v="12">12</button></div></div>
           <div class="mx"><span class="lab2" id="plAtLab" title="Which of the lines shown, from the top, is the one being sung">Line being sung</span>
@@ -299,7 +301,7 @@
           <tr><td>What doesn’t</td><td>Taking a breath or pausing, and the sounds in words that have no tune, like the start of <code>স ত ক প</code>. Sliding up or down into a note (a meend). Notes you don’t sing at all: they show grey and are left out. Rests.</td></tr>
           <tr><td>Colours</td><td><b>Green</b>: in tune. <b>Amber</b>: close. <b>Red</b>: off. <b>Grey</b>: not scored (sliding into a note, or no note playing).</td></tr>
           <tr><td>The numbers</td><td>Each line’s score is in its number box. The number under the song is your score for the whole run, and is saved in Progress.</td></tr>
-          <tr><td>See where it went wrong</td><td>Tap a line to open it. Under each note: how high or low you were (<b>+12</b> is a little high, <b>−8</b> a little low; a semitone is 100), and how late you reached it, if you did.</td></tr>
+          <tr><td>See where it went wrong</td><td>Tap any line, while the song plays or after, and they all open; tap again and only the line being sung is large. Under each note: how high or low you were (<b>+12</b> is a little high, <b>−8</b> a little low; a semitone is 100), and how late you reached it, if you did.</td></tr>
           <tr><td>Being late</td><td>Under the song it says how far behind the music you usually are, to help you sing on time. The app never moves your singing to hide it.</td></tr>
           <tr><td>Your equipment</td><td>Headphones and microphones take a moment to pass sound along. Measure it once with <b>Measure the delay</b>, at the foot of the song’s lines, so you are not marked late for it.</td></tr>
           <tr><td>Octaves</td><td>The right note in a higher or lower octave counts, unless you tick <b>Octave must match</b>, at the top under the lines to practise. Then only the octave the guide plays counts: with 2 or 3 reeds its bass reed plays an octave below the notes, so that one counts too.</td></tr>

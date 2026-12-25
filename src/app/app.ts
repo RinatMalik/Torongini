@@ -206,7 +206,7 @@ let songsView: { render(): void } = { render() {} };
 let songPick: SongPick = { render() {} };
 let pitchUI: PitchUI = { on: false, startRun() {}, pause() {}, resume() {}, beat() {}, catchUp() {}, endRun: () => null };
 /** Rewaz routines and the Progress view, wired up by init. */
-let rewaz: Rewaz = { render() {}, active: false, name: '', finished() {}, cancel() {}, now() {}, beat() {}, rest() {}, left() {} };
+let rewaz: Rewaz = { render() {}, active: false, name: '', finished() {}, paused() {}, resumed() {}, cancel() {}, now() {}, beat() {}, rest() {}, left() {} };
 let progressView: { render(): void; showSong(id: string): void } = { render() {}, showSong() {} };
 let full: Full = { on: false, set() {} };
 /** Full screen's background, glowing with the beats and the notes. */
@@ -438,6 +438,9 @@ function play(ask: PlayAsk = pickedLines(), at: { s: number; pass: number } | nu
   deckBeat = -1;
   shownQ = null;
   shownBrk = null;
+  // The time left stays as it is until the first beat: counted down from the last one shown, it
+  // dropped by as long as the pause had been, for a moment, on going on (2026-12-25).
+  leftAt = null;
   wherePass = at?.pass ?? 0;
   // Before start: starting schedules the first beat, and pitch feedback must hear of it.
   if (!ask.check) {
@@ -465,8 +468,8 @@ function play(ask: PlayAsk = pickedLines(), at: { s: number; pass: number } | nu
 }
 
 /** Stop playing, or end a pause. `ended`: the song or its rounds came to their end by
- * themselves. */
-function stop(silent?: boolean, ended = false): void {
+ * themselves; `held`: and Pause was pressed then, so a rewaz's next item waits for Play. */
+function stop(silent?: boolean, ended = false, held = false): void {
   if (!T || !active()) return;
   const wasPlaying = T.playing;
   paused = null;
@@ -506,7 +509,7 @@ function stop(silent?: boolean, ended = false): void {
   }
   if (!silent) showIdle();
   // A rewaz goes on to its next item when this one ended by itself; any other stop ends it.
-  if (ended) rewaz.finished();
+  if (ended) rewaz.finished(held);
   else rewaz.cancel();
   if (!rewaz.active) clearOverride();
   keepAwake();
@@ -517,9 +520,11 @@ function stop(silent?: boolean, ended = false): void {
  * time played, without the pause. Paused in the count-in, Play starts again. */
 function pause(): void {
   if (!T || !T.playing || !asked) return;
-  // In the moment after the song's end, there is nothing left to pause.
+  // In the moment after the song's end, there is nothing left to pause; a rewaz waits there,
+  // before its next item (until 2026-12-25 the whole rewaz ended).
   if (T.endAt) {
-    stop();
+    if (rewaz.active) stop(true, true, true);
+    else stop();
     return;
   }
   const now = T.E.ctx.currentTime;
@@ -537,7 +542,10 @@ function pause(): void {
   pump.stop();
   keepAwake();
   setPlayUI();
-  if (lastLine >= 0) setLine(lastLine, 'Paused', true);
+  // The line Play goes on from: in the count-in or a break between rounds, the first of the lines
+  // (until 2026-12-25 the count-in went on saying "In 3", and a break showed the last line).
+  setLine(parsed.lineOfBeat[paused.at ? paused.at.s : T.secStart] ?? 0, 'Paused', true);
+  rewaz.paused();
 }
 
 /** Go on after a pause. */
@@ -548,6 +556,7 @@ function resume(): void {
   const keep = { line: lineCheck, from: fromHere };
   play(p.ask, p.at);
   if (!playing()) return;
+  rewaz.resumed();
   lineCheck = keep.line;
   fromHere = keep.from;
   if (keep.line >= 0) boxes.linePlaying(keep.line);
@@ -1454,7 +1463,8 @@ function setPlayUI(): void {
   b.classList.toggle('paused', !!paused);
   b.setAttribute('aria-label', on ? 'Pause' : paused ? 'Go on' : 'Play');
   b.title = on ? 'Pause' : paused ? 'Go on from here' : 'Play';
-  $<HTMLButtonElement>('#stopBtn').disabled = !active();
+  // Stop ends a rewaz in the break between its items too (it was greyed there until 2026-12-25).
+  $<HTMLButtonElement>('#stopBtn').disabled = !active() && !rewaz.active;
   $<HTMLButtonElement>('#restartBtn').disabled = !active() || rewaz.active;
   // Sa is not changed while a song plays or is paused (Rinat, 2026-11-05: changed while playing,
   // the guide followed it but the voice line was still judged against the Sa it started in; a
@@ -3189,6 +3199,23 @@ function setTempo(v: number | string): void {
 const segButton = (e: Event) => (e.target as Element).closest<HTMLElement>('button');
 /** Print or save as PDF: the open song, or another from the Music library. */
 let printSong: (song?: Song) => void = () => {};
+/** Every line open in full screen: a tap on a line there. Expand all is the page's own, so the line
+ * being sung has the room when full screen opens. */
+let fullOpen = false;
+const linesOpen = () => (full.on ? fullOpen : !!prefs.plOpen);
+/** Expand all, Collapse all, or a tap on any line, which does the same (Rinat, 2026-12-25: opened
+ * alone, a line was gone "so quickly that there isn't a lot of time to grasp the information"). */
+function toggleLines(): void {
+  if (full.on) {
+    fullOpen = !fullOpen;
+    lines.refresh();
+    return;
+  }
+  if (prefs.plOpen) delete prefs.plOpen;
+  else prefs.plOpen = true;
+  savePrefs();
+  applyLinesPrefs();
+}
 /** The lines' settings, as chosen: lines shown and which is the one being sung; and the font size
  * of the song's notes and words (the header's menu), in Practice and Edit notation. */
 function applyLinesPrefs(): void {
@@ -3196,7 +3223,7 @@ function applyLinesPrefs(): void {
   setSeg('plAtSeg', prefs.plAt ?? 3);
   const all = $('#plAllBtn');
   all.textContent = prefs.plOpen ? 'Collapse all' : 'Expand all';
-  all.title = prefs.plOpen ? 'Every line back to small; a tap on one opens it' : 'Every line at full size, with its pitch strip, for every song until collapsed again';
+  all.title = prefs.plOpen ? 'Only the line being sung large again (or tap any line)' : 'Every line at full size, with its pitch strip, for every song until collapsed again (or tap any line)';
   setSeg('plSizeSeg', prefs.plSize ?? 'normal');
   $('#pl').dataset.size = prefs.plSize ?? 'normal';
   if (prefs.plSize) document.documentElement.dataset.nsize = prefs.plSize;
@@ -3215,7 +3242,9 @@ export function init(): void {
     rows: () => prefs.plRows ?? 7,
     at: () => prefs.plAt ?? 3,
     full: () => full.on,
-    allOpen: () => !!prefs.plOpen,
+    allOpen: linesOpen,
+    toggleAll: toggleLines,
+    playing,
     loudBox: () => {
       const box = $('#fullLoud');
       return full.on && getComputedStyle(box).display !== 'none' ? box : null;
@@ -3363,7 +3392,10 @@ export function init(): void {
       },
     },
     play: playItem,
-    over: clearOverride,
+    over: () => {
+      clearOverride();
+      setPlayUI();
+    },
     order: {
       get: () => prefs.rewazOrder,
       set: (next) => {
@@ -3374,11 +3406,14 @@ export function init(): void {
     stop: () => stop(),
     playing: active,
     showPractice: () => switchTab('practice'),
+    fullScreen: () => full.set(true),
   });
   // Full screen while practising (Rinat, 2026-10-31): the lines laid out to fill it, and the
   // screen kept on until it is left.
   full = initFull({
     changed() {
+      // Each stay in full screen starts with the line being sung large, the rest small.
+      fullOpen = false;
       lines.refresh();
       keepAwake();
     },
@@ -3692,12 +3727,8 @@ export function init(): void {
     applyLinesPrefs();
   });
   // Expand all, or Collapse all: every line of the song opened or closed (Rinat, 2026-11-13).
-  $('#plAllBtn').addEventListener('click', () => {
-    if (prefs.plOpen) delete prefs.plOpen;
-    else prefs.plOpen = true;
-    savePrefs();
-    applyLinesPrefs();
-  });
+  $('#plAllBtn').addEventListener('click', toggleLines);
+  $('#plFullAll').addEventListener('click', toggleLines);
   $('#plAtSeg').addEventListener('click', (e) => {
     const b = segButton(e);
     if (!b) return;

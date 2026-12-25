@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { entryDetail, progressHTML } from '../../src/app/progress';
 import { dailyScores, periodSummary, songScores, weakLine } from '../../src/core/practice/log';
-import { itemRowHTML, pickedButton, pickerHTML, routineHTML, tickBarHTML, type ItemSong } from '../../src/app/rewaz';
+import { itemRowHTML, pickedButton, pickerHTML, RewazClock, routineHTML, tickBarHTML, type ItemSong } from '../../src/app/rewaz';
 import { RoutineStore, STORE_KEYS, type KeyValueStore } from '../../src/app/store';
 import { createEngine } from '../../src/audio/engine';
 import { DEFAULT_SOUND } from '../../src/audio/sound';
@@ -111,6 +111,34 @@ describe('rounds in the transport', () => {
   });
 });
 
+describe('a rewaz’s own time', () => {
+  const min = 60_000;
+  it('leaves out the time it was paused (Rinat, 2026-12-25: 10 minutes with a 2-minute pause said 12)', () => {
+    const c = new RewazClock(1000);
+    c.pause(1000 + 4 * min);
+    c.goOn(1000 + 6 * min);
+    expect(c.secs(1000 + 12 * min)).toBe(600);
+  });
+  it('stands still while paused, and adds up several pauses', () => {
+    const c = new RewazClock(0);
+    c.pause(min);
+    expect(c.secs(5 * min)).toBe(60);
+    c.goOn(5 * min);
+    c.pause(6 * min);
+    c.goOn(9 * min);
+    expect(c.secs(10 * min)).toBe(180);
+  });
+  it('counts a pause pressed twice from the first, and going on with no pause as nothing', () => {
+    const c = new RewazClock(0);
+    c.goOn(min);
+    c.pause(2 * min);
+    c.pause(3 * min);
+    c.goOn(4 * min);
+    c.goOn(5 * min);
+    expect(c.secs(6 * min)).toBe(240);
+  });
+});
+
 describe('the Rewaz view', () => {
   const own = [{ id: 's1', title: 'আমার <গান>', tags: ['Tagore', 'slow'], taal: 'keherwa' }];
   const ex = EXERCISES.map((e) => ({ id: e.id, title: e.title }));
@@ -198,14 +226,14 @@ describe('the Rewaz view', () => {
     expect(itemRowHTML({ song: 'gone', rounds: 1 }, 0, null, own, ex)).toContain('This song has been deleted');
   });
 
-  it('shows each routine as a row that folds away, with Start the row’s full height at its end', () => {
+  it('shows each routine as a row that folds away, with Start, and Start in full screen, the row’s full height at its end', () => {
     const row = { saved: true, open: false, secs: 400, confirming: false, picking: null, openId: '', exFirst: false };
     const r: Routine = { id: 'routine-a', name: 'Morning <rewaz>', items: [{ song: 'ex-scale', rounds: 2 }, { song: 'ex-akar', rounds: 1 }], updatedAt: 1 };
     const folded = routineHTML(r, 3, row, shape, own, ex);
     expect(folded).toContain('<section class="rwr" data-r="routine-a">');
     expect(folded).toContain('<button type="button" class="rwfold" data-act="fold" aria-expanded="false" aria-controls="rwb-3">');
     expect(folded).toContain('<span class="rwname">Morning &lt;rewaz&gt;</span><span class="rwmeta">2 items · about 7 min</span>');
-    expect(folded).toMatch(/<\/h3><button type="button" class="rwgo" data-act="start"><svg[^]*?<span>Start rewaz<\/span><\/button><\/div>/);
+    expect(folded).toMatch(/<\/h3><button type="button" class="rwgo" data-act="start"><svg[^]*?<span>Start rewaz<\/span><\/button><button type="button" class="rwgo rwgofs" data-act="startfull"><svg[^]*?<span>Start rewaz in full screen<\/span><\/button><\/div>/);
     expect(folded).toContain('<div class="rwbody" id="rwb-3" hidden>');
     // Unfolded: its name to change, its items, add the open song, delete.
     const open = routineHTML(r, 3, { ...row, open: true }, shape, own, ex);
@@ -232,6 +260,7 @@ describe('the Rewaz view', () => {
     const empty = routineHTML({ id: 'e', name: 'Empty', items: [], updatedAt: 1 }, 1, { ...row, saved: true }, shape, own, ex);
     expect(empty).toContain('<span class="rwmeta">No items yet</span>');
     expect(empty).toContain('data-act="start" disabled');
+    expect(empty).toContain('data-act="startfull" disabled');
     expect(empty).toContain('<li class="rwempty">No items yet.');
   });
 

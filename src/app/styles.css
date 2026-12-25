@@ -571,6 +571,7 @@ button.lfold:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .rwname{font-family:var(--f-note);font-size:20px;line-height:1.3;overflow-wrap:anywhere}
 .rwmeta{font-size:13px;color:var(--ink-2)}
 .rwgo{flex:none;width:13.5em;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;border:0;border-left:1px solid var(--rule);background:transparent;color:var(--ink);font-size:14px;font-weight:600}
+.rwgofs{width:17em}
 .rwgo svg{flex:none;width:16px;height:16px;color:var(--brass)}
 .rwgo:hover:not(:disabled){background:var(--chip)}
 .rwgo:disabled{color:var(--ink-2);opacity:.6;cursor:default}
@@ -646,7 +647,11 @@ button.lfold:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .rwpickopen{flex:none;font-size:12px;color:var(--ink-2)}
 .rwpickn{flex:none;min-width:24px;padding:0 7px;border-radius:999px;background:var(--brass);color:var(--brass-ink);font-size:13px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
 @media (max-width:720px){
-  .rwgo{width:auto;padding:8px 14px}
+  /* The two Start buttons side by side under the name, which needs the row. */
+  .rwhead{flex-wrap:wrap}
+  .rwh{flex-basis:70%}
+  .rwgo{flex:1 1 auto;width:auto;min-height:44px;padding:8px 10px;border-top:1px solid var(--rule)}
+  .rwgo:not(.rwgofs){border-left:0}
   /* The chevron beside the name, however long it is: the grip has taken some of the room. */
   .rwfold{display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 8px;padding:10px 8px 10px 6px}
   .rwfold .rwmeta{grid-column:2}
@@ -1104,7 +1109,7 @@ button.pgtrend:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 :root{--brass-text:#8a6514}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--brass-text:#d3a843}}
 :root[data-theme="dark"]{--brass-text:#d3a843}
-.pl{--numw:104px;--ts:1;background:var(--sheet);border:1px solid var(--line);border-radius:16px;min-width:0;overflow:hidden}
+.pl{position:relative;--numw:104px;--ts:1;background:var(--sheet);border:1px solid var(--line);border-radius:16px;min-width:0;overflow:hidden}
 .pl[data-size="small"]{--ts:.85}
 .pl[data-size="big"]{--ts:1.2}
 .plmsg{margin:0;padding:9px 14px;border-bottom:1px solid var(--rule);font-weight:600;color:var(--red-ink)}
@@ -1169,19 +1174,26 @@ button.pgtrend:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .sg.sa{stroke:var(--margin);stroke-width:1.5px}
 .vt{fill:none;stroke:var(--ink-2);stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
 .pll:is(.cur,.open) .vt{stroke-width:2.6px}
-/* Looking back (Rinat, 2026-10-19): a tap or click on a line opens it to full size, and again
-   closes it; an opened line shows each beat's cents under its strip, in its mark's colour. The
-   button that does the same shows only when focused from the keyboard. */
+/* Looking back (Rinat, 2026-10-19): a tap or click on a line opens every line to full size, and
+   again closes them (2026-12-25); an open line shows each beat's cents under its strip, in its
+   mark's colour. In full screen, where Expand all is not showing, a button for the keyboard does
+   the same, seen only when focused. */
 .plbeats{cursor:zoom-in}
 .pll.open .plbeats{cursor:zoom-out}
 @media (hover:hover){.pll:not(.cur,.open):hover{background:color-mix(in srgb,var(--ink) 4%,var(--sheet))}}
 .pll.open:not(.cur){background:color-mix(in srgb,var(--ink) 2.5%,var(--sheet))}
 .pll.open .plb[data-c]::after{content:attr(data-c);font-size:12px;font-weight:700;line-height:1.5;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:pre;text-align:center}
 .pll.open .plb[data-c][data-late]::after{content:attr(data-c) "\A" attr(data-late)}
+.tight .pll.open .plb[data-c][data-late]::after{content:attr(data-c) "\A" attr(data-ls)}
+/* Their two rows kept from the start while the pitch check is on: a line that grew as each number
+   came slid the line being sung out of view. */
+:where(.pl.checking) .pll.open .plb::after{content:"\A\A0";font-size:12px;line-height:1.5;white-space:pre}
+.pl.checking .pll.open .plb[data-c]:not([data-late])::after{content:attr(data-c) "\A\A0"}
 .pll.open .plb.pg-good::after{color:var(--good)}
 .pll.open .plb.pg-ok::after{color:var(--warn)}
 .pll.open .plb.pg-off::after{color:var(--red-ink)}
-.plopen{position:absolute;top:4px;right:4px;z-index:3;padding:2px 10px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:12px;clip-path:inset(50%);white-space:nowrap}
+.plopen{display:none;position:absolute;top:4px;right:4px;z-index:3;padding:2px 10px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:12px;clip-path:inset(50%);white-space:nowrap}
+:root[data-full] .plopen{display:block}
 .plopen:focus-visible{clip-path:none;outline:2px solid var(--focus);outline-offset:1px}
 .vt.good{stroke:var(--good)}.vt.ok{stroke:var(--warn)}.vt.off{stroke:var(--red-ink)}
 /* The beat sounding: a highlighter down its column; the beats already sung faded a little. */
@@ -1272,7 +1284,6 @@ button.pgtrend:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
   .plhd{padding-left:calc(var(--numw) + 8px)}
   .pl.checking{--gw:24px}
   .pll.open .plb[data-c]::after{font-size:11px}
-  .pll.open .plb[data-c][data-late]::after{content:attr(data-c) "\A" attr(data-ls)}
   .ldm{padding:8px 0}
   .ldg{width:8px;border-radius:4px;box-shadow:0 0 0 1.5px var(--sheet),0 0 0 2.5px var(--ink)}
   .ldz.l2{border-radius:4px 4px 0 0}
@@ -1446,6 +1457,7 @@ button.pgtrend:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .fbtitle{font-family:var(--f-note);font-weight:400;font-size:clamp(26px,5vw,40px);line-height:1.2;color:var(--ink);text-wrap:balance}
 .fbwhat{font-size:15px;color:var(--ink-2)}
 .fbcount{margin:6px 0 10px;font-size:clamp(56px,14vh,120px);font-weight:600;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.fbreak.held .fbcount{font-size:clamp(30px,6vh,56px)}
 @media (prefers-reduced-motion:reduce){.fsarc,.fsring b,.floud .ldm,:root[data-full] .fullfx{transition:none}.fsburst.go i,.fsstreak.go,.fsstreak.go svg,.fspop.go,.fsl,.fsb i{animation:none}}
 /* A phone or a tablet held upright: the lines, then the score in a strip under them (while the
    pitch check is on), then the controls; the loudness gauge at the end of the line being sung, as

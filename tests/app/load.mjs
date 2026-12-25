@@ -185,12 +185,53 @@ try {
   if (playing !== 'Pause') fail('Play did not play (the button says ' + playing + ').');
   if (paused !== 'Go on') fail('Pause did not pause (the button says ' + paused + ').');
 
+  // ── A rewaz, started over the paused song, and paused (Rinat, 2026-12-25) ──────────────────
+  const until = async (what, expr, ms = 15_000) => {
+    for (const end = Date.now() + ms; Date.now() < end; await sleep(40)) if (await run(expr)) return true;
+    fail('In the rewaz: ' + what + ' was not seen within ' + ms / 1000 + ' s.');
+    return false;
+  };
+  const bar = () => run(`document.querySelector('#rwBar').hidden ? '' : document.querySelector('#rwBarText').textContent`);
+  const says = (word) => `[...document.querySelectorAll('.plst')].some((e) => e.textContent === '${word}')`;
+  const press = (sel) => run(`document.querySelector('${sel}').click()`);
+  await run(`(() => {
+    const items = [0, 1].map((n) => ({ song: 'ex-alankar-bn', from: n, to: n, rounds: 1, tempo: 240 }));
+    localStorage.setItem('torongini.routines.v1', JSON.stringify({ test: { name: 'Test', gap: 1, updatedAt: 1, items } }));
+  })()`);
+  await press('#tabRewaz');
+  await press('.rwr[data-r="test"] [data-act="start"]');
+  const began = Date.now();
+  await until('its first item', says('Now'));
+  await press('#playBtn');
+  if (!(await bar()).startsWith('Paused · Test · 1 of 2')) fail('Paused in a rewaz, its bar says: ' + ((await bar()) || 'nothing'));
+  // Every line opened by a tap on one, and closed again by another.
+  const open = () => run(`document.querySelectorAll('.pll.open').length + '/' + document.querySelectorAll('.pll').length`);
+  await press('.pll[data-n="1"] .plbeats');
+  const tapped = await open();
+  await press('.pll[data-n="2"] .plbeats');
+  const again = await open();
+  if (tapped !== '8/8' || again !== '0/8') fail('A tap on a line opened ' + tapped + ' lines, and the next left ' + again + ' open.');
+  await sleep(2500);
+  await press('#playBtn');
+  // Paused as the item's last note dies away: the next one waits.
+  await until('the end of its first item', says('Done'));
+  await press('#playBtn');
+  await sleep(2500);
+  if (!(await bar()).startsWith('Paused · Next: Test · 2 of 2')) fail('Paused at the end of an item, the rewaz’s bar says: ' + ((await bar()) || 'nothing'));
+  await press('#playBtn');
+  if (await until('its end', `document.querySelector('#rwBarText').textContent.startsWith('Rewaz done')`)) {
+    const wall = (Date.now() - began) / 1000;
+    const said = Number(/ in (\d+) s\./.exec(await bar())?.[1]);
+    // Paused for 5 s in all.
+    if (!(said > 0 && said <= wall - 4)) fail('A rewaz of ' + wall.toFixed(1) + ' s, 5 s of it paused, says: ' + (await bar()));
+  }
+
   // ── Nothing leaves the device ─────────────────────────────────────────────────────────────
   const away = requests.filter((u) => !u.startsWith(origin + '/') && !/^(data|blob):/.test(u));
   for (const u of away) fail('A request left this computer: ' + u);
 
   const fonts = requests.filter((u) => u.endsWith('.woff2')).length;
-  console.log('Loaded ' + origin + ': "' + seen.title + '", ' + requests.length + ' requests (' + fonts + ' typeface files), every view opened, played and paused.');
+  console.log('Loaded ' + origin + ': "' + seen.title + '", ' + requests.length + ' requests (' + fonts + ' typeface files), every view opened, played and paused, and a rewaz paused twice.');
   if (failures.length) {
     console.error(failures.map((f) => '✗ ' + f).join('\n'));
     await finish(1);

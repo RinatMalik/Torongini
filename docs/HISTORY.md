@@ -268,6 +268,36 @@ too), and the review of the takes of 25–27 October.
 
 ## Work log, older entries
 
+### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-06 what a pasted link shows
+
+- **Goal:** Rinat: "yes, build the preview"; and whether GitHub has something like WordPress's
+  plugins, above all "some analytics in the back end" (answered in chat; Open question 7).
+- **Changed:** `feat(share)`: index.html's title, description and sharing tags; the picture
+  `public/share.jpg` (1200 × 630, 91 KB: the logo and tagline on the diary's sheet, over
+  rosewood and the Play button), drawn by `dev/share.html`; `robots.txt`; `sitemap.xml`.
+- **Tests / verification:** `npm run typecheck` clean; `npm test` 648 passed (59 files; new:
+  `tests/unit/share.test.ts`); build and `npm run test:app` no error; `run-all.sh` green.
+- **Decisions made:** one row.
+- **Risks:** not yet seen in WhatsApp or Facebook themselves. The English lines are Claude's.
+- **After:** Rinat opened a GoatCounter account (PUB-12).
+
+### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-05 the app at torongini.com
+
+- **Goal:** Rinat: "publish this into a proper domain and hosting", with "a convenient ci/cd
+  pipeline"; the data in Rinat's Chrome backed up, and restored at the new address.
+- **Changed:** `feat(storage)`: keys, databases and file ids named `torongini`, old files still
+  read. GitHub: torongini.com verified, set as the site's domain, HTTPS enforced. Porkbun: root
+  (ALIAS) and `www` (CNAME) to `rinatmalik.github.io`; email forwarding untouched. Docs.
+- **Tests / verification:** `npm run typecheck` clean; `npm test` 645 passed (58 files); build,
+  `npm run test:app` no error; `run-all.sh` 31/11/10/12/5, 12 valid. Rinat's backup (28 songs,
+  3 routines, 435 log entries, 434 sessions) restored at https://torongini.com in a throwaway
+  headless profile: every song's text identical, all counts and settings the same, no request
+  to another address. http, `www` and the old address all end at https://torongini.com.
+- **Decisions made:** two rows (GitHub Pages stays the host; the address and storage names).
+- **Risks:** the microphone was not tried at the new address (Chrome will ask to allow it again).
+- **After:** Rinat restored the backup in Chrome: "all seems to be there, checked briefly". Next:
+  Rinat's pick (Next single action).
+
 ### 2026-12-07 GMT — Claude (Opus 5.5) — the repository's new name; the folder move checked
 
 - **Goal:** Rinat renamed the repository: "check everything again … past chats, all references

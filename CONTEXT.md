@@ -96,7 +96,8 @@ wins, except a later explicit decision by Rinat, which always wins.
   "Octave must match" judged against C♯4; from round forty-two the bass reed's octave counts too.
 - **Next single action:** Rinat's answers for the About page, licence and contact (PUB-04), or
   what the new film should be (PUB-02b: the second cut will not be used). Done: the move to
-  torongini.com (PUB-05), what a pasted link shows (PUB-06), counting visits (PUB-12).
+  torongini.com (PUB-05), what a pasted link shows (PUB-06), counting visits (PUB-12), and the
+  pause faults, rewaz in full screen and a tap opening every line (FIX-04, PH2-63).
 - **Last known-good commit:** `a4a0af8` (CI run `51717812208`, deployed at torongini.com: visits and the main features counted, on top of what a pasted link shows and the move to torongini.com).
 - **Run it:** https://torongini.com (opens on a phone too), on GitHub Pages, published by every
   push to `main` whose tests pass. `www.torongini.com` and `rinatmalik.github.io/Torongini/`
@@ -323,7 +324,7 @@ decision.
 ### Commands
 
 - `npm install` once.
-- `npm test`: every Vitest suite (665 tests in 61 files, about 10 s). Read the "Test Files" line: a
+- `npm test`: every Vitest suite (669 tests in 61 files, about 10 s). Read the "Test Files" line: a
   file that fails to load is not counted as a failed test.
 - `npm run test:app` after `npm run build`: the built app loaded in headless Chrome or Edge
   (`tests/app/load.mjs`, about 8 s): no error, no request to another address, the typefaces,
@@ -407,8 +408,8 @@ built kept a row here in Review; those 75 rows, with their evidence, are in `doc
 |---|---|---|---|---|---|
 | | | | Nothing in progress | | |
 
-*IDs: `PH2-nn` a round of Rinat's design comments (next PH2-63), `FIX-nn` faults found in a
-review (next FIX-04), `DOC-nn` the documents (next DOC-02), `PUB-nn` going public (PUB-01 to
+*IDs: `PH2-nn` a round of Rinat's design comments (next PH2-64), `FIX-nn` faults found in a
+review or by Rinat (next FIX-05), `DOC-nn` the documents (next DOC-02), `PUB-nn` going public (PUB-01 to
 PUB-12 are in ROADMAP.md → Phase 3; next new one PUB-13).*
 
 ## Open questions
@@ -442,6 +443,22 @@ Template:
     - **Risks or disagreements:** what is unchecked or uncertain.
     - **Next handoff:** the next step, and who takes it.
 
+### 2026-12-25 GMT — Claude (Opus 5.6) — FIX-04 a rewaz paused; PH2-63 full screen start, a tap opens every line
+
+- **Goal:** Rinat: "If I pause in the middle of a rewaz, the time keeps counting … please check and
+  fix the things"; a button "Start rewaz in full screen"; "clicking a line should expand all".
+- **Found by running nine pauses in headless Edge, and fixed:** "Rewaz done" counted the pauses; the
+  time left dropped for a moment on going on (any song); a pause as an item's last note died away
+  ended the rewaz; a rewaz started over a song playing or paused was lost, one item looping on; the
+  bar and the count-in did not say Paused; the deck's Stop was greyed in the break between items.
+- **Changed:** `feat(rewaz)`: `rewaz.ts` (`RewazClock`, `startfull`), `app.ts`, `lines.ts` (one open
+  state, `opened` gone), styles; docs.
+- **Tests / verification:** `npm run typecheck` clean; `npm test` 669 passed (61 files); `run-all.sh`
+  31/11/10/12/5, 12 valid; build and `npm run test:app` no error (it now pauses a rewaz twice). Seen
+  at 360 × 740, 740 × 360, 1366 × 768 and 3840 × 2160, by day and night, with a sung note.
+- **Decisions made:** three rows. **Risks:** the time a computer sleeps mid-rewaz is still counted.
+- **Next handoff:** PUB-04 or PUB-02b, as in Next single action.
+
 ### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-12 counting the main features
 
 - **Goal:** Rinat: "Add all the features and all the items", then "wait that a lot actually. just do
@@ -474,33 +491,3 @@ Template:
 - **Decisions made:** two rows. **Risks:** ad blockers hide some visits; the app does not say yet
   that visits are counted (for the About page, PUB-04).
 - **Next handoff:** Rinat's answers on PUB-04, or on the new film (PUB-02b).
-
-### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-06 what a pasted link shows
-
-- **Goal:** Rinat: "yes, build the preview"; and whether GitHub has something like WordPress's
-  plugins, above all "some analytics in the back end" (answered in chat; Open question 7).
-- **Changed:** `feat(share)`: index.html's title, description and sharing tags; the picture
-  `public/share.jpg` (1200 × 630, 91 KB: the logo and tagline on the diary's sheet, over
-  rosewood and the Play button), drawn by `dev/share.html`; `robots.txt`; `sitemap.xml`.
-- **Tests / verification:** `npm run typecheck` clean; `npm test` 648 passed (59 files; new:
-  `tests/unit/share.test.ts`); build and `npm run test:app` no error; `run-all.sh` green.
-- **Decisions made:** one row.
-- **Risks:** not yet seen in WhatsApp or Facebook themselves. The English lines are Claude's.
-- **After:** Rinat opened a GoatCounter account (PUB-12).
-
-### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-05 the app at torongini.com
-
-- **Goal:** Rinat: "publish this into a proper domain and hosting", with "a convenient ci/cd
-  pipeline"; the data in Rinat's Chrome backed up, and restored at the new address.
-- **Changed:** `feat(storage)`: keys, databases and file ids named `torongini`, old files still
-  read. GitHub: torongini.com verified, set as the site's domain, HTTPS enforced. Porkbun: root
-  (ALIAS) and `www` (CNAME) to `rinatmalik.github.io`; email forwarding untouched. Docs.
-- **Tests / verification:** `npm run typecheck` clean; `npm test` 645 passed (58 files); build,
-  `npm run test:app` no error; `run-all.sh` 31/11/10/12/5, 12 valid. Rinat's backup (28 songs,
-  3 routines, 435 log entries, 434 sessions) restored at https://torongini.com in a throwaway
-  headless profile: every song's text identical, all counts and settings the same, no request
-  to another address. http, `www` and the old address all end at https://torongini.com.
-- **Decisions made:** two rows (GitHub Pages stays the host; the address and storage names).
-- **Risks:** the microphone was not tried at the new address (Chrome will ask to allow it again).
-- **After:** Rinat restored the backup in Chrome: "all seems to be there, checked briefly". Next:
-  Rinat's pick (Next single action).

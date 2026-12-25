@@ -19,6 +19,7 @@ const ICON = {
   fold: svg('<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
   play: svg('<path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/>'),
   del: svg('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'),
+  full: svg('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
 };
 
 /** A song as the item pickers show it. */
@@ -129,6 +130,28 @@ export function tickBarHTML(count: number, sel: number, asking: boolean): string
 export const roundText = (pass: number, rounds: number, left = 0): string =>
   ' · round ' + Math.min(pass + 1, rounds) + ' of ' + rounds + (left > 0 ? ' starting in ' + left + ' s' : '');
 
+/** A rewaz's own time, for "Rewaz done · 2 items in 10 min": what has gone by since it started,
+ * less the time it was paused (Rinat, 2026-12-25: a 10-minute rewaz paused for 2 minutes said it
+ * took 12). Every time is in ms. */
+export class RewazClock {
+  /** Paused so far, and since when it is paused now (null: it is going). */
+  private away = 0;
+  private since: number | null = null;
+  constructor(private readonly started: number) {}
+  pause(now: number): void {
+    this.since ??= now;
+  }
+  goOn(now: number): void {
+    if (this.since == null) return;
+    this.away += now - this.since;
+    this.since = null;
+  }
+  /** Seconds of practice by `now`, its breaks included. */
+  secs(now: number): number {
+    return Math.max(0, (this.since ?? now) - this.started - this.away) / 1000;
+  }
+}
+
 /** What a routine's row shows besides the routine itself. */
 export interface RoutineRow {
   /** Saved in this browser (the ready-made warm-up is not, until changed). */
@@ -176,7 +199,8 @@ const ROUTINE_PARTS: DragParts = { sec: '.rwr', head: '.rwhead', id: 'r', grip: 
 
 /**
  * One routine: a heading row (its name and length; tapped anywhere it folds the routine
- * away) with a full-height Start button at its end; unfolded, its name, the break between its
+ * away) with full-height buttons at its end to start it, on the page or in full screen (Rinat,
+ * 2026-12-25); unfolded, its name, the break between its
  * items, its items, and a row to add songs and exercises (choosing several at once) or
  * delete the routine. `n` numbers its parts on the page.
  */
@@ -197,7 +221,8 @@ export function routineHTML(r: Routine, n: number, o: RoutineRow, song: (id: str
   return '<section class="rwr' + (o.open ? ' open' : '') + '" data-r="' + esc(r.id) + '">' +
     '<div class="rwhead"><button type="button" class="lgrip rwgrip" data-rmove="' + esc(r.id) + '" aria-label="Move ' + esc(r.name) + ': drag, or press the up or down arrow" title="Drag to move this routine">' + GRIP_ICON + '</button><h3 class="rwh"><button type="button" class="rwfold" data-act="fold" aria-expanded="' + o.open + '" aria-controls="rwb-' + n + '">' + ICON.fold +
     '<span class="rwname">' + esc(r.name) + '</span><span class="rwmeta">' + meta + '</span></button></h3>' +
-    '<button type="button" class="rwgo" data-act="start"' + (count ? '' : ' disabled') + '>' + ICON.play + '<span>Start rewaz</span></button></div>' +
+    '<button type="button" class="rwgo" data-act="start"' + (count ? '' : ' disabled') + '>' + ICON.play + '<span>Start rewaz</span></button>' +
+    '<button type="button" class="rwgo rwgofs" data-act="startfull"' + (count ? '' : ' disabled') + '>' + ICON.full + '<span>Start rewaz in full screen</span></button></div>' +
     '<div class="rwbody" id="rwb-' + n + '"' + (o.open ? '' : ' hidden') + '>' +
     '<div class="rwopts"><label class="rwf rwnamef"><span>Name</span><input type="text" data-act="name" value="' + esc(r.name) + '" maxlength="' + ROUTINE_LIMITS.name + '" autocomplete="off"></label>' +
     '<label class="rwf rwnum rwgapf"><span>Break between items, seconds</span><input type="number" min="0" max="' + ROUTINE_LIMITS.gap + '" step="1" inputmode="numeric" data-act="gap" value="' + gapOf(r) + '"></label></div>' +
@@ -237,8 +262,11 @@ export interface RewazHost {
   order: { get(): readonly string[] | undefined; set(next: string[]): void };
   /** Stop playing (the routine continues: Skip). */
   stop(): void;
+  /** Playing, or paused. */
   playing(): boolean;
   showPractice(): void;
+  /** Full screen on (Start rewaz in full screen). */
+  fullScreen(): void;
 }
 
 export interface Rewaz {
@@ -246,11 +274,15 @@ export interface Rewaz {
   /** A routine is running: playing an item, or between items. */
   readonly active: boolean;
   readonly name: string;
-  /** The item playing ended by itself: on to the next after a breath. */
-  finished(): void;
+  /** The item playing ended by itself: on to the next after a breath; `held` (paused as its last
+   * sound died away): the next waits for Play. */
+  finished(held?: boolean): void;
+  /** The item playing was paused, and went on again. */
+  paused(): void;
+  resumed(): void;
   /** Playing stopped for any other reason: the routine stops too. */
   cancel(): void;
-  /** In the break before an item: start it now. */
+  /** In the break before an item, or paused before it: start it now. */
   now(): void;
   /** A beat is showing in round `pass` (0-based). */
   beat(pass: number): void;
@@ -286,7 +318,7 @@ export function initRewaz(host: RewazHost): Rewaz {
 
   /** `total`: the seconds the bar counts down from, for "3:25/4:30": its estimate, more if the
    * time left ever comes to more. */
-  let run: { r: Routine; i: number; started: number; timer: number; skipping: boolean; total: number } | null = null;
+  let run: { r: Routine; i: number; pass: number; clock: RewazClock; timer: number; skipping: boolean; total: number } | null = null;
   /** The routine whose "Delete routine" was pressed, asking to confirm. */
   let confirming = '';
   /** Choosing what to add to a routine: which, and what is ticked so far, in order. */
@@ -370,25 +402,33 @@ export function initRewaz(host: RewazHost): Rewaz {
     return r.name + ' · ' + (i + 1) + ' of ' + r.items.length + ' · ' + (host.song(it.song)?.title ?? '') + extra;
   }
 
+  /** The item and round for the bar, without the "starting in" of a break before the round: paused
+   * in one (Rinat, 2026-12-25), it is not counting down. */
+  const roundNow = () => itemText(run!.i, roundText(run!.pass, run!.r.items[run!.i]?.rounds ?? 1));
+
   /** In full screen, the break before item i (Rinat, 2026-10-31): which of how many comes next,
-   * its title, lines, rounds and tempo, and the seconds to go, large over the lines; `left` 0
-   * hides it. */
+   * its title, lines, rounds and tempo, and the seconds to go, large over the lines ("Paused"
+   * while it waits for Play); no `count` hides it. */
   const card = $('#fullBreak');
-  function showCard(i: number, left: number): void {
-    card.hidden = !run || left <= 0;
+  const HELD = 'Paused';
+  function showCard(i: number, count: string): void {
+    card.hidden = !run || !count;
     if (card.hidden || !run) return;
     const it = run.r.items[i]!;
     const song = host.song(it.song);
     $('#fbNext').textContent = 'Next · ' + (i + 1) + ' of ' + run.r.items.length;
     $('#fbTitle').textContent = song?.title ?? '';
     $('#fbWhat').textContent = song ? itemWhat(it, song, host.tempo()) : '';
-    $('#fbCount').textContent = String(left);
+    card.classList.toggle('held', count === HELD);
+    $('#fbCount').textContent = count;
   }
 
   function go(i: number): void {
     if (!run) return;
-    showCard(i, 0);
+    showCard(i, '');
     run.i = i;
+    run.pass = 0;
+    run.clock.goOn(Date.now());
     // The round even when there is only one (Rinat, 2026-11-05: "round 1 of 1 - that way i can tell
     // that there is only one round of this during rewaz").
     showBar(itemText(i, roundText(0, run.r.items[i]!.rounds)));
@@ -396,12 +436,15 @@ export function initRewaz(host: RewazHost): Rewaz {
     if (!host.play(run.r.items[i]!, roundGapOf(run.r.items[i]!))) next(i + 1, 0);
   }
 
-  function next(from: number, gap: number): void {
+  /** On to the first item from `from` whose song is still there, after `gap` seconds; or, `held`
+   * (paused as the last one's sound died away), once Play or Start now is pressed. */
+  function next(from: number, gap: number, held = false): void {
     if (!run) return;
+    run.clock.goOn(Date.now());
     let i = from;
     while (i < run.r.items.length && !host.song(run.r.items[i]!.song)) i++;
     if (i >= run.r.items.length) {
-      const secs = (Date.now() - run.started) / 1000;
+      const secs = run.clock.secs(Date.now());
       const n = run.r.items.length;
       run = null;
       card.hidden = true;
@@ -410,6 +453,14 @@ export function initRewaz(host: RewazHost): Rewaz {
       $('#rwSkip').hidden = true;
       $('#rwStop').textContent = 'Close';
       host.over();
+      return;
+    }
+    if (held) {
+      run.i = i;
+      run.clock.pause(Date.now());
+      showBar('Paused · Next: ' + itemText(i));
+      showLeft(i, null);
+      showCard(i, HELD);
       return;
     }
     if (!gap) {
@@ -422,7 +473,7 @@ export function initRewaz(host: RewazHost): Rewaz {
     const say = () => {
       showBar('Next: ' + itemText(i) + ' · starting in ' + left + ' s');
       showLeft(i, null, left);
-      showCard(i, left);
+      showCard(i, String(left));
     };
     say();
     run.timer = window.setInterval(() => {
@@ -436,17 +487,22 @@ export function initRewaz(host: RewazHost): Rewaz {
     }, 1000);
   }
 
-  function start(id: string): void {
+  /** Start a routine: whether there was one to start. */
+  function start(id: string): boolean {
     const got = routine(id);
-    if (!got || !got.r.items.length) return;
+    if (!got || !got.r.items.length) return false;
     const { r, saved } = got;
     if (!saved) store(r);
-    if (run) cancelRun();
-    run = { r: structuredClone(r), i: 0, started: Date.now(), timer: 0, skipping: false, total: routineSeconds(r, host.song, host.countIn(), 0, host.tempo()) };
+    // What plays, or is paused, ends first, another rewaz with it: ended by the first item's
+    // start instead, it took this rewaz with it, and that item looped on alone (2026-12-25).
+    if (host.playing()) host.stop();
+    cancelRun();
+    run = { r: structuredClone(r), i: 0, pass: 0, clock: new RewazClock(Date.now()), timer: 0, skipping: false, total: routineSeconds(r, host.song, host.countIn(), 0, host.tempo()) };
     $('#rwSkip').hidden = false;
     $('#rwStop').textContent = 'Stop rewaz';
     host.showPractice();
     next(0, 0);
+    return true;
   }
 
   function cancelRun(): void {
@@ -490,6 +546,10 @@ export function initRewaz(host: RewazHost): Rewaz {
       render();
       refocus(id, 'fold');
     } else if (act === 'start') start(id);
+    else if (act === 'startfull') {
+      // In the click itself: the browser goes full screen only for the user's own press.
+      if (start(id)) host.fullScreen();
+    }
     else if (act === 'pick') {
       picking = { id, picked: [] };
       render();
@@ -817,7 +877,7 @@ export function initRewaz(host: RewazHost): Rewaz {
     const sec = Array.from(list.querySelectorAll<HTMLElement>('.rwr')).find((s) => s.dataset.r === id);
     sec?.querySelector<HTMLElement>('[data-i="' + i + '"][data-k="' + (all ? 'from' : key) + '"]')?.focus();
   });
-  /** In the break before an item, start it now. */
+  /** In the break before an item, or paused before it, start it now. */
   function now(): void {
     if (!run || host.playing()) return;
     clearInterval(run.timer);
@@ -847,8 +907,18 @@ export function initRewaz(host: RewazHost): Rewaz {
     get name() {
       return run ? run.r.name : '';
     },
-    finished() {
-      if (run) next(run.i + 1, gapOf(run.r));
+    finished(held = false) {
+      if (run) next(run.i + 1, gapOf(run.r), held);
+    },
+    paused() {
+      if (!run) return;
+      run.clock.pause(Date.now());
+      showBar('Paused · ' + roundNow());
+    },
+    resumed() {
+      if (!run) return;
+      run.clock.goOn(Date.now());
+      showBar(roundNow());
     },
     cancel() {
       if (!run) return;
@@ -862,12 +932,14 @@ export function initRewaz(host: RewazHost): Rewaz {
     now,
     beat(pass) {
       if (!run || pass < 0) return;
-      const it = run.r.items[run.i];
-      if (it) showBar(itemText(run.i, roundText(pass, it.rounds)));
+      run.pass = pass;
+      if (run.r.items[run.i]) showBar(roundNow());
     },
     rest(pass, left) {
       const it = run?.r.items[run.i];
-      if (it) showBar(itemText(run!.i, roundText(pass, it.rounds, left)));
+      if (!run || !it) return;
+      run.pass = pass;
+      showBar(itemText(run.i, roundText(pass, it.rounds, left)));
     },
     left(secs) {
       if (run && host.playing()) showLeft(run.i, secs);

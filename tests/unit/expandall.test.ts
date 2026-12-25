@@ -24,6 +24,11 @@ describe('Expand all', () => {
     expect(sets).toMatch(/^<div class="psets"[^>]*>\s*<div class="mx"><button type="button" class="btn" id="plAllBtn" aria-controls="plList"[^>]*>Expand all<\/button><\/div>/);
   });
 
+  it('has a button for the keyboard in full screen, where the settings do not show, outside the lines that scroll', () => {
+    const pl = page.slice(page.indexOf('id="pl"'), page.indexOf('id="plList"'));
+    expect(pl).toMatch(/<button type="button" class="plopen" id="plFullAll" aria-controls="plList">[^<]+<\/button>\s*<div class="plview" id="plView">/);
+  });
+
   it('is remembered on the device when on, and only as on', () => {
     const S = new Memory();
     expect(loadPrefs(S)).not.toHaveProperty('plOpen');

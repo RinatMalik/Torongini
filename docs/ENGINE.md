@@ -85,9 +85,12 @@ drift apart. The microphone (pitch feedback, takes) joins the same clock.
   stays marked; Play goes on from that beat, in the same round (`start(…, { at: { s, pass }
   })`): at once, with no count-in, a note held across that beat sounding again for the rest of
   its length (`resumeCarry`), a set number of rounds carrying on where
-  it was. Paused in the count-in, Play starts again. A rewaz waits while paused; Stop (or
-  changing the Lines to practise) ends a pause. A take ends at the pause; the practice log
-  counts the time played, without the pause. The space bar plays and pauses.
+  it was. Paused in the count-in, Play starts again. A rewaz waits while paused, its bar saying
+  "Paused"; Stop (or changing the Lines to practise) ends a pause. A take ends at the pause; the
+  practice log, and the time "Rewaz done" gives (`RewazClock`, breaks included; Rinat,
+  2026-12-25), count the time played, without the pause. Paused in the 1.3 s after a rewaz item's
+  end, the next item waits for Play or Start now instead of its break counting down. The space
+  bar plays and pauses.
 - **Count-in:** when on, one full cycle plus any pickup, always starting at sam. The display
   counts down the beats left.
 - `startOn` puts the song's first beat on any taal beat (pickups). The taal position of every
@@ -588,12 +591,16 @@ All sources → master gain 0.8 → compressor (threshold −14 dB, knee 10, rat
   information to process and confuses me".
 - **Looking back** (Rinat, 2026-10-19: "the experience of inspecting my performance after
   finish singing is not great"): a tap or click on any line (not its number box, which plays
-  from it) opens it to the size of the line being sung: the words big, the tall strip with
+  from it) opens every line to the size of the line being sung: the words big, the tall strip with
   its semitone lines, the voice drawn thick, and under each beat the cents of its mark's note
   (the worst note in the beat, as the mark; nothing for a note not sung), in the mark's
   colour, and under that how late the voice reached it when 0.1 s or more ("265 ms late";
-  "0.27s" on a phone; "never reached"). Again closes it; a button shown only when focused does the same from the keyboard.
-  Opened lines stay open through a pause or stop and close when a new run starts. *Why a tap,
+  "0.27s" where the beats are narrow; "never reached"). Another tap closes them, leaving the line
+  being sung large. *All of them, not one (Rinat, 2026-12-25):* opened alone while the song plays,
+  a line was gone "so quickly that there isn't a lot of time to grasp the information". It is the
+  same as Expand all, which stays on through runs, songs and refreshes; full screen has its own,
+  closed each time it opens, with a button seen only when focused for the keyboard. While playing
+  the view follows the line being sung; else the line tapped stays where it was. *Why a tap,
   not hover:* lines opening under a moving pointer would push the rest about, and a phone has
   no hover. After a run the text under the lines says so.
 - **Each session's detail** (Rinat, 2026-10-20): when a run ends, its notes' results, lines,
