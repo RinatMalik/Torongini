@@ -94,10 +94,10 @@ wins, except a later explicit decision by Rinat, which always wins.
   61-key keyboard); the songs and exercises are at Sa C♯4, and the default 3-reed guide is heard
   at C♯3 (its bass reed: the app's detector reads it at 138.5 Hz), so Rinat matches the guide.
   "Octave must match" judged against C♯4; from round forty-two the bass reed's octave counts too.
-- **Next single action:** Rinat's word on counting visits (Open question 7). Then notes on the
-  film's second cut (PUB-02b), or the About page, licence and contact (PUB-04). The move to
-  torongini.com (PUB-05) and what a pasted link shows (PUB-06) are done.
-- **Last known-good commit:** `cc51900` (CI run `51707268787` green, deployed at torongini.com: the storage named `torongini`, the film's second cut and the folder's new name, on top of the review's fixes, FIX-01 to FIX-03, and the test that loads the built app in a browser).
+- **Next single action:** Rinat's answers for the About page, licence and contact (PUB-04), or
+  what the new film should be (PUB-02b: the second cut will not be used). Done: the move to
+  torongini.com (PUB-05), what a pasted link shows (PUB-06), counting visits (PUB-12).
+- **Last known-good commit:** `a59a4c5` with its notes `14aaaaf` (CI run `51710517042`, deployed at torongini.com: what a pasted link shows, on top of the move to torongini.com and the storage named `torongini`).
 - **Run it:** https://torongini.com (opens on a phone too), on GitHub Pages, published by every
   push to `main` whose tests pass. `www.torongini.com` and `rinatmalik.github.io/Torongini/`
   forward to it; the oldest address, `/Gaaner-Sathi/`, answers 404 (never shared). Locally:
@@ -249,9 +249,10 @@ oracle the comparison tests check against.
   are visible and everything else is one tap away; no tutorial needed.
 - **Light.** No runtime dependencies and no new tooling without a recorded decision; the app
   is static files.
-- **Local-first privacy.** No account needed. Nothing leaves the device unless the user
-  chooses to export. Microphone audio is processed on the device and never uploaded. No
-  telemetry.
+- **Local first, not local only** (loosened by Rinat, 2026-12-25). No account needed. Songs,
+  practice, recordings and the microphone's sound stay on the device unless the user exports
+  them; sending any of them is a decision of its own. Visits are counted (docs/DATA.md →
+  Counting visits); anything more that is counted or sent is a recorded decision first.
 - **Never lose a song.** Saves are debounced but flushed when the page is hidden or another
   song opens; imports always get new ids and never overwrite; deleting needs a confirmation;
   built-in exercises are read-only (copy one to edit it). The app reads the prototype's saved
@@ -322,7 +323,7 @@ decision.
 ### Commands
 
 - `npm install` once.
-- `npm test`: every Vitest suite (648 tests in 59 files, about 10 s). Read the "Test Files" line: a
+- `npm test`: every Vitest suite (656 tests in 60 files, about 10 s). Read the "Test Files" line: a
   file that fails to load is not counted as a failed test.
 - `npm run test:app` after `npm run build`: the built app loaded in headless Chrome or Edge
   (`tests/app/load.mjs`, about 8 s): no error, no request to another address, the typefaces,
@@ -408,7 +409,7 @@ built kept a row here in Review; those 75 rows, with their evidence, are in `doc
 
 *IDs: `PH2-nn` a round of Rinat's design comments (next PH2-63), `FIX-nn` faults found in a
 review (next FIX-04), `DOC-nn` the documents (next DOC-02), `PUB-nn` going public (PUB-01 to
-PUB-11 are in ROADMAP.md → Phase 3; next new one PUB-12).*
+PUB-12 are in ROADMAP.md → Phase 3; next new one PUB-13).*
 
 ## Open questions
 
@@ -421,11 +422,8 @@ The notes on each, as they stood on 2026-11-15, are in git: `git show a084ae8:do
 4. Free, paid or donations?
 5. Two taal forms: Khemta and Dhamar as built.
 6. The microphone setup: the Scarlett's gain, the microphone's model and its distance.
-7. Counting visits (Rinat, 2026-12-25: "get some analytics in the back end"). GitHub Pages has
-   none. Claude's suggestion: GoatCounter's free hosted service, visits only: no cookies, no IP
-   address kept, nothing about songs or singing. It would change an Invariant (no telemetry) and
-   `npm run test:app` (no request to another address), so it needs Rinat's yes, and an account
-   that Rinat opens. Default until then: nothing is counted.
+7. *Answered 2026-12-25:* visits are counted, with GoatCounter (docs/DECISIONS.md). Still open:
+   whether to count what is used too, such as Play. Default: visits only.
 
 ## Work log
 
@@ -444,6 +442,22 @@ Template:
     - **Risks or disagreements:** what is unchecked or uncertain.
     - **Next handoff:** the next step, and who takes it.
 
+### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-12 counting visits
+
+- **Goal:** Rinat opened a GoatCounter account (`torongini`) for "some analytics in the back end";
+  then: "remove those lines from readme. i won't use that film anyway it needs to be redone. No
+  need to be too strict about local only data".
+- **Changed:** `feat(visits)`: `src/app/visits.ts`, one message as the app opens at torongini.com,
+  sent by the app itself; `#toggle-goatcounter` leaves a browser out. `docs`: README's "Everything
+  stays on your device" gone; the Invariant loosened; DATA (Counting visits), ROADMAP, DECISIONS.
+- **Tests / verification:** `npm run typecheck` clean; `npm test` 656 passed (60 files; new:
+  `tests/unit/visits.test.ts`); build and `npm run test:app` no error; `run-all.sh`
+  31/11/10/12/5, 12 valid. The built page opened as torongini.com in headless Edge, requests
+  caught: one message a visit, no cookie, none with the switch off.
+- **Decisions made:** two rows. **Risks:** ad blockers hide some visits; the app does not say yet
+  that visits are counted (for the About page, PUB-04).
+- **Next handoff:** Rinat's answers on PUB-04, or on the new film (PUB-02b).
+
 ### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-06 what a pasted link shows
 
 - **Goal:** Rinat: "yes, build the preview"; and whether GitHub has something like WordPress's
@@ -455,7 +469,7 @@ Template:
   `tests/unit/share.test.ts`); build and `npm run test:app` no error; `run-all.sh` green.
 - **Decisions made:** one row.
 - **Risks:** not yet seen in WhatsApp or Facebook themselves. The English lines are Claude's.
-- **Next handoff:** Rinat's word on counting visits.
+- **After:** Rinat opened a GoatCounter account (PUB-12).
 
 ### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-05 the app at torongini.com
 
@@ -473,39 +487,3 @@ Template:
 - **Risks:** the microphone was not tried at the new address (Chrome will ask to allow it again).
 - **After:** Rinat restored the backup in Chrome: "all seems to be there, checked briefly". Next:
   Rinat's pick (Next single action).
-
-### 2026-12-07 GMT — Claude (Opus 5.5) — the repository's new name; the folder move checked
-
-- **Goal:** Rinat renamed the repository: "check everything again … past chats, all references
-  are intact, no broken link". **Found:** it is `RinatMalik/Torongini`, the app at `/Torongini/`;
-  `/Gaaner-Sathi/` answers 404. All 80 of Claude's chats in the nine moved folders open on a
-  folder that exists, transcript found (17 here). Old paths left, other projects only: two
-  saved environments, an ELVTR folder grant, four Promethean task cards (and the filesystem
-  extension's folder, which is off and whose folder is gone).
-- **Changed:** `origin` set to the new name (fetch works). Docs: README, ROADMAP, CONTEXT,
-  DECISIONS (two rows), a comment in `vite.config.ts`.
-- **Tests / verification:** `npm run typecheck` clean; `npm test` 643 passed (58 files); build;
-  `npm run test:app` no error; `run-all.sh` 31/11/10/12/5 passed, 12 valid. The live app in the
-  browser pane: no console error, no failed request, both typefaces. 119 paths named in the
-  docs: the missing ones are retired or future files. CI's deploy failed once (`47693506368`).
-- **Decided:** the old address stays broken (Rinat: never shared); songs are safe (same origin).
-- **After:** Rinat ran the fix: the ELVTR grant and Promethean cards now right; the app wrote back
-  the two saved environments (change them in the app). Script and backups deleted. Nothing next.
-
-### 2026-12-06 GMT — Claude (Opus 5.5) — the folder's new name: Claude's chats pointed at it
-
-- **Goal:** Rinat moved and renamed this folder, and renamed its `~/.claude/projects` folder to
-  match: "rename/re-connect everything so its like i never changed the project folder name".
-- **Found:** the chats' transcripts and `memory/` were already under the new key. What broke is
-  the Claude app's own record of each chat (`%LOCALAPPDATA%\Claude-Data\…\claude-code-sessions`),
-  still naming the old folder, so 14 chats failed to open ("cwd_not_found"); also the sidebar's
-  order, trusted folders and preview server in `claude_desktop_config.json`, and a Cowork grant.
-- **Changed:** in the repository, these docs only. Outside it, at Rinat's "Yes, add them",
-  `~/.claude/fix-folder-move/fix-moved-projects.mjs` re-points this project and the six others
-  moved that day (73 chats), run with the app quit; backups, and the old chat store, go beside it.
-- **Tests / verification:** `--dry-run` on the real files: 73 chats moved, 3 tidied, 78 files.
-  A full run on copies: a key-by-key comparison shows only the intended fields changed, every
-  file otherwise byte for byte, no old path left; a second run changes nothing.
-- **Risks:** not yet run on the real files. Past turns still name the old paths (each moved chat
-  gets a one-time note). "Neuron Galaxy 3D visualization (fork)" has no history anywhere.
-- **Next handoff:** Rinat quits Claude, runs the script, starts Claude again.

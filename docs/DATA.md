@@ -263,6 +263,7 @@ reads under both names for good (docs/DECISIONS.md, 2026-11-13 and 2026-12-25).
 | `torongini.prefs.v1` | Settings (above) |
 | `torongini.log.v1` | The practice log as it was kept until 2026-11-15, `[entry, …]`, oldest first: moved into the database when found (below), and still the log where a browser has no database (each entry appended to what is stored, so another tab's entries survive) |
 | `torongini.routines.v1` | Rewaz routines, `{ [id]: routine }`; each save changes only its own routine |
+| `torongini.uncounted.v1` | Set in a browser whose visits are not counted (below); in no backup |
 | `swaralipi.songs.v1`, `swaralipi.prefs.v1` | The prototype's songs and settings: read, never written |
 | IndexedDB `torongini` (version 2) | Takes: store `takes` (their details, indexed by `song`) and store `audio` (`{ id, pcm }`, the samples), so listing never loads sound. Sessions: store `sessions` (version 2, 2026-10-20), each session's detail keyed by its log entry's `at` (src/app/db.ts) |
 | IndexedDB `torongini-log` (version 1) | The practice log (2026-11-15): store `log`, each entry keyed by its `at` (src/app/db.ts → LogDB, src/app/store.ts → LogStore) |
@@ -330,6 +331,19 @@ reads under both names for good (docs/DECISIONS.md, 2026-11-13 and 2026-12-25).
   with a message.
 - Rinat's songs in the claude.ai version of the prototype come across with "Back up all my
   songs" there, then Import here (`reference/README.md`).
+
+## Counting visits
+
+Since 2026-12-25 (src/app/visits.ts) the app sends one message to GoatCounter
+(`torongini.goatcounter.com/count`) as it opens at torongini.com, once the page is looked at:
+the page (`/`), the app's name, the screen's width, the page that led here, and a random
+number against caching. GoatCounter reads the browser, the system and the country from the
+request; it says it keeps no IP address, and it sets no cookie. No song, practice, recording or
+setting is in it. The app sends the message itself and does not load GoatCounter's script, which
+could read everything the page keeps. Nothing is sent from a dev server, a test, a page inside
+another page, or a browser told not to: https://torongini.com/#toggle-goatcounter, opened in a
+new tab, turns counting off in that browser, and on again. The numbers are at
+https://torongini.goatcounter.com, behind Rinat's sign-in.
 
 ## Practice log
 
@@ -512,8 +526,8 @@ kept; an older one's goes, and its summary stays in the log. Details are checked
   (src/core/practice/insights.ts, docs/ENGINE.md → Session reports), when new notes were
   reached, how far off the notes were, note by note, each line with the voice drawn over its
   notes, the rounds, the song's earlier scores, and what to bear in mind. **Save this report**
-  and **Print or save as PDF** are on the page. It loads the app's two fonts from Google
-  Fonts, as the app does; nothing else leaves the device.
+  and **Print or save as PDF** are on the page. It asks for
+  nothing from any other address.
 - **For AI** (src/app/aifile.ts) saves `<when> - <title> - Data.json`
   ("it should be AI friendly so any llm can read and analyse them better ... a brief of how it
   all works should be included"). One object, the brief first:

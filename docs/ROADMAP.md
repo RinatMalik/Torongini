@@ -169,8 +169,8 @@ film and the launch kit are out; and singers Rinat does not know are using it (R
 - **What to say, in one line:** type your swaralipi once, then sing with a harmonium, a tabla
   and a tanpura that follow it. Then, in this order: nineteen taals, Tagore's own six among
   them; it listens and shows where the voice was sharp or flat; a daily rewaz that runs
-  itself; nothing to install, no account, and the songs never leave the device. Say only what
-  the app does today.
+  itself; nothing to install, no account. Say only what the app does today. (That songs stay on
+  the device is not a selling point: Rinat, 2026-12-25.)
 - **The link is the distribution.** There is no shop to be listed in until the native app
   (Phase 4): every share of the address is the whole product. So the picture and the two
   lines a link shows when it is pasted into WhatsApp or Facebook are the most seen piece of
@@ -179,9 +179,8 @@ film and the launch kit are out; and singers Rinat does not know are using it (R
   language day), mid-April (Pohela Boishakh), early May (25 Boishakh, Tagore's birthday),
   late May (11 Jyoishtho, Nazrul's). Claude's suggestion: teachers first, quietly, in January;
   everyone on 21 February; a second push at Pohela Boishakh.
-- **No money to start with:** no advertising. **No telemetry** (Invariants): how it goes is
-  read from replies, the contact address and the film's view count, unless Rinat decides on a
-  counter that keeps no personal data (a decision to record first).
+- **No money to start with:** no advertising. How it goes is read from the count of visits
+  (PUB-12: https://torongini.goatcounter.com), replies, the contact address and the film's views.
 
 ### The film (PUB-01 built 2026-11-16; second cut, PUB-02, 2026-11-17)
 
@@ -256,7 +255,7 @@ Roughly in order. A task marked **Rinat** cannot start until Rinat has answered.
 |---|---|---|---|
 | PUB-01 | **The film, first cut** (built 2026-11-16, above) | To watch it with the sound on | Done: Rinat, 2026-11-17, "the main format of the video is ok but it is very boring" |
 | PUB-02 | **The film, second cut** (built 2026-11-17, above): faster, with more instruments and the pitch check in it (a made-up voice sung into the app's own microphone path, so its real detector draws its real trace) | To watch it with the sound on | Rinat says what stays and what changes |
-| PUB-02b | **The film, third cut:** Rinat's notes on the second; the words of the song as Rinat wants them; Rinat's own voice in place of the made-up one, if wanted (a take of the film's song saved from the Voice page, fed to the stage instead) | **Rinat:** the notes; a take, if Rinat's voice is to be in it | Rinat would post it |
+| PUB-02b | **The film, made again:** Rinat will not use the second cut ("i won't use that film anyway it needs to be redone", 2026-12-25). Its line "Nothing leaves your device." goes, as visits are now counted. Perhaps with Rinat's own voice in place of the made-up one (a take of the film's song saved from the Voice page, fed to the stage instead) | **Rinat:** what the new one should be; a take, if Rinat's voice is to be in it | Rinat would post it |
 | PUB-03 | **The tall and the square cut** (1080 × 1920 for Reels, Shorts and WhatsApp status; 1080 × 1080 for a Facebook post), 20 to 30 s: the stage takes a size, the phone-sized app is the main card, shots framed again | The film agreed (PUB-02b) | Both files render from `npm run film -- --shape tall` and `--shape square` |
 | PUB-04 | **Before the launch** (below → Before the app goes public): the About and privacy page, the licence, the contact | **Rinat:** which licence; the contact address; free, paid or donations (Open question 4); who is named as the maker | The page is in the app and says all three |
 | PUB-05 | **The move to torongini.com,** with the storage's new name in the same release (done 2026-12-25; below → The move, step by step) | None left | Done: the app answers at torongini.com, the old address forwards, and Rinat's data is restored there |
@@ -266,6 +265,7 @@ Roughly in order. A task marked **Rinat** cannot start until Rinat has answered.
 | PUB-09 | **The list and the messages:** the places above turned into a list with a line on each and a message written for each kind (a WhatsApp forward, a post for a Facebook group, a note to a school, a note to a paper), and the film's YouTube title, description and chapters | **Rinat:** which places are real, and names where there are any | Every message is ready to paste; sending is Rinat's, from Rinat's own accounts |
 | PUB-10 | **Launch day and the fortnight after:** the order things go out in, what to watch (replies, the contact address), and a session kept free for the first faults strangers find | A date (above → A day to launch on) | The date has passed and the first reports are answered |
 | PUB-11 | **The makers' story,** for people who build things rather than sing: a singer's diaries, an app with no dependencies that keeps everything on the device, built with Claude and Codex; for Show HN, Product Hunt and the like | Whether Rinat wants that audience at all | A post drafted, and sent or dropped |
+| PUB-12 | **Counting visits** (built 2026-12-25): one message to GoatCounter as the app opens at torongini.com; no cookie, nothing about songs or singing (docs/DATA.md → Counting visits) | Which features to count too, such as Play, if wanted | Visits show at torongini.goatcounter.com |
 
 Worth doing before the launch though it is a feature, so it stays in Feature ideas → Examples:
 two or three whole songs beside the exercises, so that a newcomer sees words under notes at
@@ -339,9 +339,9 @@ Sizes are rough: S a few hours, M a day or two, L more.
 
 *Phase 3's tasks PUB-04 and PUB-05.*
 
-- **An About and privacy page:** what the app is, who makes it, and what it keeps (everything
-  on the device, nothing sent anywhere, the microphone heard only on the device), in plain
-  words.
+- **An About and privacy page:** what the app is, who makes it, what it keeps (songs, practice
+  and recordings on the device, the microphone heard only there) and what it sends (a count of
+  visits, through GoatCounter: docs/DATA.md → Counting visits), in plain words.
 - **The licence decision** (Invariants → Licences: none chosen yet, all rights reserved).
 - **A contact:** how a singer reaches Rinat with a question or a fault.
 

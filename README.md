@@ -10,8 +10,7 @@ It keeps a library of your songs, each with its own rhythm speed and notes, and 
 their own tempo or taal (for songs in taal pherta). It listens through the microphone and
 shows how in tune you sing, records takes to play back against the guide, finds your Sa
 from your range, times a held note, runs a daily rewaz routine hands-free, and logs your
-practice. It prints a clean sheet, in day or night colours on screen. Everything stays
-on your device.
+practice. It prints a clean sheet, in day or night colours on screen.
 
 ## Try it
 

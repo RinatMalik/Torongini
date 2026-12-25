@@ -268,6 +268,42 @@ too), and the review of the takes of 25–27 October.
 
 ## Work log, older entries
 
+### 2026-12-07 GMT — Claude (Opus 5.5) — the repository's new name; the folder move checked
+
+- **Goal:** Rinat renamed the repository: "check everything again … past chats, all references
+  are intact, no broken link". **Found:** it is `RinatMalik/Torongini`, the app at `/Torongini/`;
+  `/Gaaner-Sathi/` answers 404. All 80 of Claude's chats in the nine moved folders open on a
+  folder that exists, transcript found (17 here). Old paths left, other projects only: two
+  saved environments, an ELVTR folder grant, four Promethean task cards (and the filesystem
+  extension's folder, which is off and whose folder is gone).
+- **Changed:** `origin` set to the new name (fetch works). Docs: README, ROADMAP, CONTEXT,
+  DECISIONS (two rows), a comment in `vite.config.ts`.
+- **Tests / verification:** `npm run typecheck` clean; `npm test` 643 passed (58 files); build;
+  `npm run test:app` no error; `run-all.sh` 31/11/10/12/5 passed, 12 valid. The live app in the
+  browser pane: no console error, no failed request, both typefaces. 119 paths named in the
+  docs: the missing ones are retired or future files. CI's deploy failed once (`47693506368`).
+- **Decided:** the old address stays broken (Rinat: never shared); songs are safe (same origin).
+- **After:** Rinat ran the fix: the ELVTR grant and Promethean cards now right; the app wrote back
+  the two saved environments (change them in the app). Script and backups deleted. Nothing next.
+
+### 2026-12-06 GMT — Claude (Opus 5.5) — the folder's new name: Claude's chats pointed at it
+
+- **Goal:** Rinat moved and renamed this folder, and renamed its `~/.claude/projects` folder to
+  match: "rename/re-connect everything so its like i never changed the project folder name".
+- **Found:** the chats' transcripts and `memory/` were already under the new key. What broke is
+  the Claude app's own record of each chat (`%LOCALAPPDATA%\Claude-Data\…\claude-code-sessions`),
+  still naming the old folder, so 14 chats failed to open ("cwd_not_found"); also the sidebar's
+  order, trusted folders and preview server in `claude_desktop_config.json`, and a Cowork grant.
+- **Changed:** in the repository, these docs only. Outside it, at Rinat's "Yes, add them",
+  `~/.claude/fix-folder-move/fix-moved-projects.mjs` re-points this project and the six others
+  moved that day (73 chats), run with the app quit; backups, and the old chat store, go beside it.
+- **Tests / verification:** `--dry-run` on the real files: 73 chats moved, 3 tidied, 78 files.
+  A full run on copies: a key-by-key comparison shows only the intended fields changed, every
+  file otherwise byte for byte, no old path left; a second run changes nothing.
+- **Risks:** not yet run on the real files. Past turns still name the old paths (each moved chat
+  gets a one-time note). "Neuron Galaxy 3D visualization (fork)" has no history anywhere.
+- **Next handoff:** Rinat quits Claude, runs the script, starts Claude again.
+
 ### 2026-11-17 GMT — Claude (Opus 5.5) — PUB-02 the film's second cut
 
 - **Goal:** Rinat: "very boring. The example I shared is fast and punchy … doesn't highlight some
