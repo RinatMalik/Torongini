@@ -94,9 +94,9 @@ wins, except a later explicit decision by Rinat, which always wins.
   61-key keyboard); the songs and exercises are at Sa C♯4, and the default 3-reed guide is heard
   at C♯3 (its bass reed: the app's detector reads it at 138.5 Hz), so Rinat matches the guide.
   "Octave must match" judged against C♯4; from round forty-two the bass reed's octave counts too.
-- **Next single action:** Rinat's pick of what comes next in Phase 3, the move to torongini.com
-  (PUB-05) being done: what a pasted link shows (PUB-06, no longer blocked), notes on the film's
-  second cut (PUB-02b), or the licence and contact (PUB-04).
+- **Next single action:** Rinat's word on counting visits (Open question 7). Then notes on the
+  film's second cut (PUB-02b), or the About page, licence and contact (PUB-04). The move to
+  torongini.com (PUB-05) and what a pasted link shows (PUB-06) are done.
 - **Last known-good commit:** `cc51900` (CI run `51707268787` green, deployed at torongini.com: the storage named `torongini`, the film's second cut and the folder's new name, on top of the review's fixes, FIX-01 to FIX-03, and the test that loads the built app in a browser).
 - **Run it:** https://torongini.com (opens on a phone too), on GitHub Pages, published by every
   push to `main` whose tests pass. `www.torongini.com` and `rinatmalik.github.io/Torongini/`
@@ -314,6 +314,7 @@ decision.
 | `tests/app/` | The built app in a real browser (`load.mjs`, run by `npm run test:app`) |
 | `dev/render.html` | The audio check page (dev only) |
 | `dev/icon.html` | Draws the app's icon at each size (dev only); `public/icons/` holds screenshots of it, copied into the build as they are |
+| `dev/share.html` | Draws the picture a pasted link shows (dev only); `node dev/share.mjs` takes it into `public/share.jpg` with the dev server running |
 | `dev/film/` | The film (dev only; ROADMAP.md → Phase 3 → The film): `score.ts` its song and clock, `sound.ts` its soundtrack, `film.ts` the stage, `capture.mjs` the render; `out/` the rendered files, not in git |
 | `reference/` | The prototype, its exercises and its suites (`reference/README.md`) |
 | `.github/workflows/ci.yml` | CI on every push to `main`: a core job (`npm ci`, type-check, tests, build, the built app loaded in Chrome), a reference job, then a deploy to GitHub Pages (the app at the root, a forward page at `/new/`) |
@@ -321,7 +322,7 @@ decision.
 ### Commands
 
 - `npm install` once.
-- `npm test`: every Vitest suite (643 tests in 58 files, about 10 s). Read the "Test Files" line: a
+- `npm test`: every Vitest suite (648 tests in 59 files, about 10 s). Read the "Test Files" line: a
   file that fails to load is not counted as a failed test.
 - `npm run test:app` after `npm run build`: the built app loaded in headless Chrome or Edge
   (`tests/app/load.mjs`, about 8 s): no error, no request to another address, the typefaces,
@@ -420,6 +421,11 @@ The notes on each, as they stood on 2026-11-15, are in git: `git show a084ae8:do
 4. Free, paid or donations?
 5. Two taal forms: Khemta and Dhamar as built.
 6. The microphone setup: the Scarlett's gain, the microphone's model and its distance.
+7. Counting visits (Rinat, 2026-12-25: "get some analytics in the back end"). GitHub Pages has
+   none. Claude's suggestion: GoatCounter's free hosted service, visits only: no cookies, no IP
+   address kept, nothing about songs or singing. It would change an Invariant (no telemetry) and
+   `npm run test:app` (no request to another address), so it needs Rinat's yes, and an account
+   that Rinat opens. Default until then: nothing is counted.
 
 ## Work log
 
@@ -437,6 +443,19 @@ Template:
     - **Decisions made:** rows added to `docs/DECISIONS.md`.
     - **Risks or disagreements:** what is unchecked or uncertain.
     - **Next handoff:** the next step, and who takes it.
+
+### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-06 what a pasted link shows
+
+- **Goal:** Rinat: "yes, build the preview"; and whether GitHub has something like WordPress's
+  plugins, above all "some analytics in the back end" (answered in chat; Open question 7).
+- **Changed:** `feat(share)`: index.html's title, description and sharing tags; the picture
+  `public/share.jpg` (1200 × 630, 91 KB: the logo and tagline on the diary's sheet, over
+  rosewood and the Play button), drawn by `dev/share.html`; `robots.txt`; `sitemap.xml`.
+- **Tests / verification:** `npm run typecheck` clean; `npm test` 648 passed (59 files; new:
+  `tests/unit/share.test.ts`); build and `npm run test:app` no error; `run-all.sh` green.
+- **Decisions made:** one row.
+- **Risks:** not yet seen in WhatsApp or Facebook themselves. The English lines are Claude's.
+- **Next handoff:** Rinat's word on counting visits.
 
 ### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-05 the app at torongini.com
 
