@@ -1,6 +1,6 @@
 /*
  * The two typefaces, kept with the app (2026-11-16) rather than fetched from Google Fonts at every
- * load, which told Google of every visit: nothing leaves the device (CONTEXT.md → Invariants).
+ * load, which told Google of every visit (CONTEXT.md → Invariants, Local-first privacy).
  * Tiro Bangla (the notes, the words and the logo: regular and italic) and Hind Siliguri (the
  * interface: 400, 500, 600), each in three parts by script, as Google served them: a page
  * fetches only the parts its letters need. From Fontsource 5.3.0 (npm @fontsource/tiro-bangla,

@@ -2,8 +2,9 @@
 // loaded src/app/app.ts, the wiring of the whole screen, so a fault there passed every test).
 // Serves dist/ on this computer, opens it in headless Chrome or Edge through the DevTools
 // protocol (Node's own WebSocket: no dependency), and fails on any error the page reports, any
-// request to another computer (nothing leaves the device), the app's typefaces not loading
-// from the app itself, a view that does not open, or Play that does not play.
+// request to another computer (the count of visits, src/app/visits.ts, is sent at torongini.com
+// only), the app's typefaces not loading from the app itself, a view that does not open, or Play
+// that does not play.
 //
 //   npm run build && npm run test:app
 //
