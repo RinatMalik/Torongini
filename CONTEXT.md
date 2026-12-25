@@ -446,7 +446,7 @@ Template:
 
 - **Goal:** Rinat: "Add all the features and all the items", then "wait that a lot actually. just do
   the ones that makes sense".
-- **Changed:** `feat(uses)`: `src/app/uses.ts`, a list of 25 kinds of use; `visits.ts` sends each once
+- **Changed:** `feat(uses)`: `src/app/uses.ts`, a list of 27 kinds of use; `visits.ts` sends each once
   a visit, 0.4 s apart (GoatCounter takes four a second). Hooks for playing (`app.ts`) and full
   screen (`full.ts`), as each has more than one way in.
 - **Tests / verification:** `npm run typecheck` clean; `npm test` 665 passed (61 files; new:
