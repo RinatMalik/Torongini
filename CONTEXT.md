@@ -4,7 +4,7 @@
 > for, how we work, where things stand and the newest handovers. Kept short, so that reading
 > it costs little: the decisions, what waits for Rinat and the history are in their own files.
 >
-> **Last updated:** 2026-12-07 (GMT) by Claude (Opus 5.5)
+> **Last updated:** 2026-12-25 (GMT) by Claude (Opus 5.6)
 
 ## How to use this file
 
@@ -94,14 +94,15 @@ wins, except a later explicit decision by Rinat, which always wins.
   61-key keyboard); the songs and exercises are at Sa C♯4, and the default 3-reed guide is heard
   at C♯3 (its bass reed: the app's detector reads it at 138.5 Hz), so Rinat matches the guide.
   "Octave must match" judged against C♯4; from round forty-two the bass reed's octave counts too.
-- **Next single action:** Rinat watches the second cut with the sound on and says what stays and
-  what changes (ROADMAP.md → Phase 3 → The film: what to know before showing it; then PUB-02b),
-  and answers what PUB-04 and PUB-05 wait for (licence, contact, the move to torongini.com).
-- **Last known-good commit:** `9db0d9e` (CI run `47695240493` green, deployed: the film's second cut and the folder's new name, on top of the review's fixes, FIX-01 to FIX-03, and the test that loads the built app in a browser).
+- **Next single action:** the move to torongini.com (PUB-05), which Rinat asked for on 2026-12-25:
+  Rinat's backup from Chrome first, then the steps in ROADMAP.md → The move, step by step. It
+  waits for Rinat: Chrome connected (or the two files saved), and GitHub and Porkbun signed in.
+  After it: Rinat's notes on the film's second cut (PUB-02b); the licence and contact (PUB-04).
+- **Last known-good commit:** `b47020a` (CI run `47752738063` green, deployed: the film's second cut and the folder's new name, on top of the review's fixes, FIX-01 to FIX-03, and the test that loads the built app in a browser).
 - **Run it:** https://rinatmalik.github.io/Torongini/ (opens on a phone too; `/new/`
   forwards there). The old address, `/Gaaner-Sathi/`, answers 404 since Rinat renamed the
   repository (Open question 3). Locally: `npm install`, `npm run dev`, `npm test` (Conventions → Commands).
-- **Blockers:** none. **Uncommitted work:** none.
+- **Blockers:** PUB-05 waits for Rinat (above). **Uncommitted work:** none.
 
 ## Product direction
 
@@ -402,7 +403,7 @@ built kept a row here in Review; those 75 rows, with their evidence, are in `doc
 
 | ID | Owner | Status | Scope | Evidence | Notes |
 |---|---|---|---|---|---|
-| | | | Nothing in progress | | |
+| PUB-05 | Claude | Waits for Rinat | The move to torongini.com on GitHub Pages | Work log 2026-12-25 | Nothing outside the repository changed yet |
 
 *IDs: `PH2-nn` a round of Rinat's design comments (next PH2-63), `FIX-nn` faults found in a
 review (next FIX-04), `DOC-nn` the documents (next DOC-02), `PUB-nn` going public (PUB-01 to
@@ -415,9 +416,9 @@ The notes on each, as they stood on 2026-11-15, are in git: `git show a084ae8:do
 
 1. Lower octave when the editor writes notation: `.` before the note, or হসন্ত after it?
 2. Conjuncts from phonetic keyboards such as Avro: is `ম্প` lower Ma + Pa, or plain Ma + Pa?
-3. The permanent web address: the move to torongini.com (bought 2026-11-13). Waiting for
-   Rinat's go-ahead. The folder (2026-12-06) and the repository (by 2026-12-07) are renamed;
-   the old address, `rinatmalik.github.io/Gaaner-Sathi/`, answers 404 (GitHub does not forward
+3. The permanent web address: the move to torongini.com (bought 2026-11-13). Rinat gave the
+   go-ahead on 2026-12-25 (PUB-05, in Active work). The folder (2026-12-06) and the
+   repository (by 2026-12-07) are renamed; the old address, `rinatmalik.github.io/Gaaner-Sathi/`, answers 404 (GitHub does not forward
    a renamed repository's site) and stays so: it was never shared (Rinat, 2026-12-07).
 4. Free, paid or donations?
 5. Two taal forms: Khemta and Dhamar as built.
@@ -439,6 +440,22 @@ Template:
     - **Decisions made:** rows added to `docs/DECISIONS.md`.
     - **Risks or disagreements:** what is unchecked or uncertain.
     - **Next handoff:** the next step, and who takes it.
+
+### 2026-12-25 GMT — Claude (Opus 5.6) — PUB-05 the move to torongini.com: the host chosen, the steps written
+
+- **Goal:** Rinat: "publish this into a proper domain and hosting", with "a convenient ci/cd
+  pipeline"; back up the practice data from Chrome, set the domain up, restore it all there.
+  Only a few friends and family will test it for now.
+- **Found:** the app is live and CI green. torongini.com is at Porkbun's nameservers, on the
+  parking page, with email forwarding (MX, SPF). The Hostinger connector works, but is not
+  needed. Claude in Chrome is switched off, and the browser pane is signed in to neither
+  GitHub nor Porkbun.
+- **Changed:** docs only: ROADMAP (The move, step by step), DECISIONS (one row), this file.
+- **Tests / verification:** none run (no code changed). The DNS read with `Resolve-DnsName`;
+  GitHub's addresses and order taken from its documentation the same day.
+- **Decisions made:** one row (GitHub Pages stays the host).
+- **Risks:** a phone or another browser with songs in it needs its own backup before step 3.
+- **Next handoff:** Rinat's part (Next single action), then Claude from step 1.
 
 ### 2026-12-07 GMT — Claude (Opus 5.5) — the repository's new name; the folder move checked
 
@@ -475,37 +492,3 @@ Template:
 - **Risks:** not yet run on the real files. Past turns still name the old paths (each moved chat
   gets a one-time note). "Neuron Galaxy 3D visualization (fork)" has no history anywhere.
 - **Next handoff:** Rinat quits Claude, runs the script, starts Claude again.
-
-### 2026-11-17 GMT — Claude (Opus 5.5) — PUB-02 the film's second cut
-
-- **Goal:** Rinat: "very boring. The example I shared is fast and punchy … doesn't highlight some
-  of the coolest features of the app. Use a more interesting instrument set, better music and redo".
-- **Changed:** `feat(film)`: a new song and arrangement at 128, double speed (`score.ts`,
-  `sound.ts`); shots of one to four matras on the beat, the deck changed on the sam, the taals
-  drawn, a made-up singer in the app's microphone path, full screen, a wall of views (`film.ts`,
-  `film.css`, `index.html`). `docs`: ROADMAP (the film, PUB-02, PUB-02b), DECISIONS (three rows).
-- **Tests / verification:** `npm run typecheck` clean; `npm test` 643 passed (58 files). `node
-  dev/film/capture.mjs --fps 60`: 42.55 s, 1920 × 1080, 18 MB; first beat lit 7.8 s and sounding
-  7.8 s, line 5 22.8 both, line 8 34.05 both; the pitch check "98 Superb!", average 87; sound
-  −13.9 LUFS, true peak −1.3 dB. Stills of every shot read at full size; the film as 64 frames.
-- **Risks:** nobody has heard it (tune, arrangement and levels unheard); the song's new words are
-  Claude's; the singer and the Progress view's three weeks are made up (ROADMAP → The film).
-- **Next handoff:** Rinat watches and listens; then PUB-02b.
-
-### 2026-11-16 GMT — Claude (Fable 5.2) — PUB-01 the film; Phase 2 closed, Phase 3 (going public) opened
-
-- **Goal:** Rinat: "close the current phase (design, was it?) and start a new phase of publishing,
-  marketing , PR, distribution"; of Anthropic's Claude Design film, "I would like the same thing
-  done for torongini. Can you make that in one go?"; tasks in the roadmap, a session each.
-- **Changed:** `feat(film)`: `dev/film/` (the song and clock, the soundtrack, the stage, the
-  render), `npm run film`. `docs`: ROADMAP (Phase 3: who it is for, the film and its brief,
-  PUB-01 to PUB-11; the native app is Phase 4), DECISIONS (three rows), README, HISTORY.
-- **Tests / verification:** `npm run typecheck` clean; `npm test` 643 passed (58 files).
-  `npm run film`: 53.33 s, 1920 × 1080 at 60 frames a second, 21 MB; the first beat lit at
-  13.167 s and sounding at 13.157 s, the second round's at 30.300 s both; sound −14.3 LUFS,
-  true peak −1.2 dB. Stills of every shot read at full size, and a frame a second of the whole.
-- **Risks:** nobody has heard it (the tune is Claude's; the tanpura's level is a guess); the
-  moves between shots were judged from stills; the bols' spelling and "রে ওয়া জের" are Claude's;
-  the last card names torongini.com before the app is there; Anthropic's film was seen as 41
-  stills, unheard.
-- **Next handoff:** Rinat watches and listens; then PUB-02 (ROADMAP.md → Phase 3 → The tasks).

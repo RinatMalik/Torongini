@@ -268,6 +268,40 @@ too), and the review of the takes of 25–27 October.
 
 ## Work log, older entries
 
+### 2026-11-17 GMT — Claude (Opus 5.5) — PUB-02 the film's second cut
+
+- **Goal:** Rinat: "very boring. The example I shared is fast and punchy … doesn't highlight some
+  of the coolest features of the app. Use a more interesting instrument set, better music and redo".
+- **Changed:** `feat(film)`: a new song and arrangement at 128, double speed (`score.ts`,
+  `sound.ts`); shots of one to four matras on the beat, the deck changed on the sam, the taals
+  drawn, a made-up singer in the app's microphone path, full screen, a wall of views (`film.ts`,
+  `film.css`, `index.html`). `docs`: ROADMAP (the film, PUB-02, PUB-02b), DECISIONS (three rows).
+- **Tests / verification:** `npm run typecheck` clean; `npm test` 643 passed (58 files). `node
+  dev/film/capture.mjs --fps 60`: 42.55 s, 1920 × 1080, 18 MB; first beat lit 7.8 s and sounding
+  7.8 s, line 5 22.8 both, line 8 34.05 both; the pitch check "98 Superb!", average 87; sound
+  −13.9 LUFS, true peak −1.3 dB. Stills of every shot read at full size; the film as 64 frames.
+- **Risks:** nobody has heard it (tune, arrangement and levels unheard); the song's new words are
+  Claude's; the singer and the Progress view's three weeks are made up (ROADMAP → The film).
+- **Next handoff:** Rinat watches and listens; then PUB-02b.
+
+### 2026-11-16 GMT — Claude (Fable 5.2) — PUB-01 the film; Phase 2 closed, Phase 3 (going public) opened
+
+- **Goal:** Rinat: "close the current phase (design, was it?) and start a new phase of publishing,
+  marketing , PR, distribution"; of Anthropic's Claude Design film, "I would like the same thing
+  done for torongini. Can you make that in one go?"; tasks in the roadmap, a session each.
+- **Changed:** `feat(film)`: `dev/film/` (the song and clock, the soundtrack, the stage, the
+  render), `npm run film`. `docs`: ROADMAP (Phase 3: who it is for, the film and its brief,
+  PUB-01 to PUB-11; the native app is Phase 4), DECISIONS (three rows), README, HISTORY.
+- **Tests / verification:** `npm run typecheck` clean; `npm test` 643 passed (58 files).
+  `npm run film`: 53.33 s, 1920 × 1080 at 60 frames a second, 21 MB; the first beat lit at
+  13.167 s and sounding at 13.157 s, the second round's at 30.300 s both; sound −14.3 LUFS,
+  true peak −1.2 dB. Stills of every shot read at full size, and a frame a second of the whole.
+- **Risks:** nobody has heard it (the tune is Claude's; the tanpura's level is a guess); the
+  moves between shots were judged from stills; the bols' spelling and "রে ওয়া জের" are Claude's;
+  the last card names torongini.com before the app is there; Anthropic's film was seen as 41
+  stills, unheard.
+- **Next handoff:** Rinat watches and listens; then PUB-02 (ROADMAP.md → Phase 3 → The tasks).
+
 ### 2026-11-16 GMT — Claude (Opus 5.5) — FIX-03 the rest of the review; WAITING.md and the 45 KB rule gone
 
 - **Goal:** Rinat: WAITING.md "pointless", everything "tried and fine"; the 45 KB rule "rigid

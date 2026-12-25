@@ -351,6 +351,31 @@ database and the files' `format` ids become `torongini`; `docs/DECISIONS.md`, 20
 once Rinat has exported the songs to keep: the new address starts empty whatever the keys are
 called. Import already reads backups and files of takes under both names.
 
+### The move, step by step (PUB-05; go-ahead from Rinat 2026-12-25)
+
+The order matters: once GitHub knows the domain, the old address forwards to it, and what a
+browser keeps under the old address can no longer be opened in the app.
+
+1. **Back up at the old address,** in every browser and device with songs in it: Music library →
+   Back up or export → Everything, then → All my takes. Check both files (songs, routines,
+   sessions, takes counted) before going on. They stay out of git: the repository is public.
+2. **The storage's new name** (`docs/DECISIONS.md`, 2026-11-13), pushed and green.
+3. **GitHub:** the domain verified for the account (Settings → Pages → Add a domain; it gives a
+   TXT record, `_github-pages-challenge-RinatMalik`, which stays in the DNS), then
+   the repository's Settings → Pages → Custom domain `torongini.com`. The site is published by a
+   workflow, so no `CNAME` file is needed.
+4. **Porkbun:** take away the parking records (on 2026-12-25 the root pointed at Porkbun's
+   parking page and `www` was a CNAME to `uixie.porkbun.com`), then add, for the root, A records
+   185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153, and AAAA records
+   2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153 and 2606:50c0:8003::153; for
+   `www`, a CNAME to `rinatmalik.github.io`. **Keep** the MX and SPF records (Porkbun's email
+   forwarding). The nameservers stay Porkbun's.
+5. **HTTPS:** tick Enforce HTTPS once GitHub has the certificate (up to a day). The microphone
+   works only over https, so restore and test after this.
+6. **Restore** at https://torongini.com: Import → the backup → Restore with its settings, then
+   Import → the file of takes. Count again.
+7. The address in README, CONTEXT, DATA.md and `vite.config.ts`'s comment.
+
 ## After the app is public (Rinat, 2026-10-11)
 
 Big additions, to consider once the app is public and popular.
